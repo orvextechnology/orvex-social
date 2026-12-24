@@ -848,7 +848,7 @@ async function displayConnections(rows, field, box) {
 
   const { data: profiles, error } = await supabase
     .from("profiles")
-    .select("id, username, full_name")
+    .select("id, username, full_name, bio")
     .in("id", ids);
 
   if (error || !profiles?.length) {
@@ -860,9 +860,13 @@ async function displayConnections(rows, field, box) {
     <div class="card">
       <strong>${escapeHTML(person.full_name || person.username || "ORVEX User")}</strong>
       <p class="muted">${escapeHTML(person.username ? "@" + person.username : "")}</p>
+      <button class="secondary"
+        onclick="viewPersonProfile('${person.id}')">
+        View Profile
+      </button>
     </div>
   `).join("");
-}
+     }
 
 async function toggleFollow(userId) {
   if (!currentUser) return;
