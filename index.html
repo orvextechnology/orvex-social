@@ -448,19 +448,30 @@ function updateProfileDisplay(){
  $('profileAvatar').textContent=name.charAt(0).toUpperCase();
 }
 
-window.showPage=(page,button)=>{
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
 
- $(page).classList.remove('hidden');
+window.showPage = (page, button) => {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.add('hidden')
+  );
 
- document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));
+  $(page).classList.remove('hidden');
 
- if(button)button.classList.add('active');
+  document.querySelectorAll('.side button').forEach(b =>
+    b.classList.remove('active')
+  );
 
- if(page==='friends'){
-   loadFriends();
- }
+  if (button) button.classList.add('active');
+
+  if (page === 'friends') {
+    loadFriends();
+  }
+
+  if (page === 'messages' &&
+      typeof loadConversations === 'function') {
+    loadConversations();
+  }
 };
+
 
 window.openComposer=()=> $('composerModal').classList.remove('hidden');
 window.closeComposer=()=> $('composerModal').classList.add('hidden');
