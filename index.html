@@ -192,7 +192,23 @@ footer{padding-bottom:75px}
    <p class="muted">Loading following...</p>
   </div>
  </div>
+<div id="personProfileCard" class="card hidden">
+  <button class="secondary" onclick="closePersonProfile()">← Back</button>
 
+  <div style="text-align:center;padding:20px">
+    <div class="avatar" id="personAvatar" style="margin:auto;width:75px;height:75px;font-size:25px">O</div>
+
+    <h2 id="personName">User Name</h2>
+    <p id="personUsername" class="muted"></p>
+    <p id="personBio" class="muted">No bio added yet.</p>
+
+    <div class="stats" id="personStats"></div>
+
+    <button class="primary" onclick="messagePerson()">
+      💬 Message
+    </button>
+  </div>
+</div>
 </section>
 
 <section id="messages" class="page hidden">
@@ -218,6 +234,8 @@ footer{padding-bottom:75px}
   <p id="profileBio" class="muted"></p>
   <button class="secondary" onclick="editProfile()">Edit Profile</button>
  </div>
+
+
 </section>
 
 </main>
