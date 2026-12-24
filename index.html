@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#100e19">
+<meta name="description" content="ORVEX SOCIAL - Connect, Share, Chat and Discover.">
+<title>ORVEX SOCIAL</title>
+
+<style>
+:root {
+ --bg:#100e19;
+ --panel:#1b1828;
+ --panel2:#242035;
+ --purple:#8b5cf6;
+ --cyan:#39d5e6;
+ --white:#fff;
+ --muted:#aaa5bb;
+ --border:#302b40;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,sans-serif;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ height:65px;
+ background:#171421;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 18px;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+ color:var(--white);
+}
+.logo span{color:var(--purple)}
+.search{
+ background:var(--panel2);
+ border:1px solid var(--border);
+ color:white;
+ padding:11px;
+ border-radius:25px;
+ width:35%;
+ outline:none;
+}
+.header-icons{display:flex;gap:12px}
+.header-icons button{
+ background:var(--panel2);
+ border:0;
+ color:white;
+ width:40px;height:40px;
+ border-radius:50%;
+ font-size:18px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:220px minmax(0,650px) 240px;
+ gap:20px;
+ max-width:1180px;
+ margin:20px auto;
+ padding:0 12px;
+}
+.side,.right{
+ position:sticky;
+ top:85px;
+ height:fit-content;
+}
+.side button{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ width:100%;
+ padding:14px;
+ border:0;
+ border-radius:12px;
+ background:transparent;
+ color:white;
+ text-align:left;
+ font-size:15px;
+ margin-bottom:5px;
+}
+.side button:hover,.side button.active{
+ background:var(--panel2);
+ color:var(--cyan);
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:15px;
+ padding:15px;
+ margin-bottom:15px;
+}
+.profile{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+.avatar{
+ width:43px;height:43px;
+ border-radius:50%;
+ background:linear-gradient(135deg,var(--purple),var(--cyan));
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ color:white;
+ flex-shrink:0;
+}
+.profile small{color:var(--muted)}
+.stories{
+ display:flex;
+ gap:14px;
+ overflow-x:auto;
+ padding:5px 0 12px;
+}
+.story{
+ min-width:65px;
+ text-align:center;
+ font-size:12px;
+ color:var(--muted);
+}
+.story .avatar{
+ width:58px;height:58px;
+ margin:auto auto 7px;
+ border:3px solid var(--purple);
+}
+.story.add .avatar{border:2px dashed var(--cyan)}
+.composer{
+ display:flex;
+ gap:10px;
+ align-items:center;
+}
+.composer input{
+ flex:1;
+ background:var(--panel2);
+ border:0;
+ border-radius:25px;
+ padding:13px;
+ color:white;
+ outline:none;
+ min-width:0;
+}
+.actions{
+ display:flex;
+ justify-content:space-around;
+ border-top:1px solid var(--border);
+ padding-top:13px;
+ margin-top:14px;
+}
+.actions button{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:13px;
+}
+.post-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.post-text{
+ line-height:1.6;
+ font-size:15px;
+ margin:16px 0;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.post-image{
+ width:100%;
+ max-height:430px;
+ object-fit:cover;
+ border-radius:12px;
+ background:var(--panel2);
+}
+.post-stats{
+ display:flex;
+ justify-content:space-between;
+ color:var(--muted);
+ font-size:12px;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+.post-buttons{
+ display:flex;
+ justify-content:space-around;
+ padding-top:12px;
+}
+.post-buttons button{
+ border:0;
+ background:none;
+ color:var(--muted);
+}
+.post-buttons button.liked{color:var(--purple)}
+.right h3{font-size:15px}
+.right p{color:var(--muted);font-size:13px;line-height:1.5}
+.primary{
+ background:linear-gradient(120deg,var(--purple),#6541d8);
+ color:white;
+ border:0;
+ border-radius:10px;
+ padding:12px 17px;
+ font-weight:bold;
+}
+.secondary{
+ background:var(--panel2);
+ color:white;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:10px;
+}
+.page-title{
+ font-size:19px;
+ margin:0 0 15px;
+}
+.hidden{display:none!important}
+.mobile-nav{
+ display:none;
+}
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000b;
+ z-index:30;
+ display:grid;
+ place-items:center;
+ padding:15px;
+}
+.modal-content{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:18px;
+ width:min(450px,100%);
+ padding:20px;
+}
+.modal-content input,.modal-content textarea{
+ width:100%;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ color:white;
+ border-radius:10px;
+ padding:13px;
+ margin:8px 0;
+ outline:none;
+}
+.modal-content textarea{min-height:110px;resize:vertical}
+.modal-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:10px;
+ margin-top:10px;
+}
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:35px 10px;
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:25px;
+}
+@media(max-width:850px){
+ .layout{grid-template-columns:65px minmax(0,650px);gap:10px}
+ .side button{justify-content:center;font-size:21px;padding:13px}
+ .side button span:last-child{display:none}
+ .right{display:none}
+}
+@media(max-width:560px){
+ header{padding:0 12px}
+ .search{width:36%;font-size:12px}
+ .header-icons button{width:34px;height:34px}
+ .layout{display:block;margin:12px auto;padding:0 9px}
+ .side{display:none}
+ .mobile-nav{
+  display:flex;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:62px;
+  background:#171421;
+  border-top:1px solid var(--border);
+  justify-content:space-around;
+  align-items:center;
+  z-index:15;
+ }
+ .mobile-nav button{
+  background:none;border:0;color:var(--muted);
+  font-size:20px;
+ }
+ .mobile-nav button.active{color:var(--cyan)}
+ footer{padding-bottom:80px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">ORVEX<span> SOCIAL</span></div>
+ <input class="search" id="search" placeholder="Search people...">
+ <div class="header-icons">
+  <button onclick="showPage('messages')" title="Messages">✉</button>
+  <button onclick="showPage('notifications')" title="Notifications">♢</button>
+ </div>
+</header>
+
+<div class="layout">
+
+<aside class="side">
+ <button class="active" onclick="showPage('home')">🏠 <span>Home</span></button>
+ <button onclick="showPage('friends')">👥 <span>Friends</span></button>
+ <button onclick="showPage('messages')">💬 <span>Messages</span></button>
+ <button onclick="showPage('videos')">▶ <span>Videos</span></button>
+ <button onclick="showPage('groups')">🌐 <span>Groups</span></button>
+ <button onclick="showPage('notifications')">🔔 <span>Notifications</span></button>
+ <button onclick="showPage('profile')">👤 <span>My Profile</span></button>
+</aside>
+
+<main>
+
+<section id="home" class="page">
+
+<div class="card">
+ <div class="stories">
+  <div class="story add" onclick="alert('Stories will be enabled with the backend.')">
+   <div class="avatar">+</div>
+   Add Story
+  </div>
+  <div class="story"><div class="avatar">O</div>ORVEX</div>
+  <div class="story"><div class="avatar">S</div>Social</div>
+  <div class="story"><div class="avatar">A</div>Friends</div>
+  <div class="story"><div class="avatar">M</div>Moments</div>
+ </div>
+</div>
+
+<div class="card">
+ <div class="composer">
+  <div class="avatar">O</div>
+  <input placeholder="What's on your mind?" id="quickPost" onclick="openComposer()">
+ </div>
+ <div class="actions">
+  <button onclick="openComposer()">📷 Photo</button>
+  <button onclick="openComposer()">🎬 Video</button>
+  <button onclick="openComposer()">✍️ Write</button>
+ </div>
+</div>
+
+<div id="feed"></div>
+
+</section>
+
+<section id="friends" class="page hidden">
+ <div class="card">
+  <h2 class="page-title">👥 Friends</h2>
+  <div class="empty">Discover and connect with people. Coming soon.</div>
+ </div>
+</section>
+
+<section id="messages" class="page hidden">
+ <div class="card">
+  <h2 class="page-title">💬 Messages</h2>
+  <div class="empty">Your private conversations will appear here.</div>
+ </div>
+</section>
+
+<section id="videos" class="page hidden">
+ <div class="card">
+  <h2 class="page-title">▶ Videos & Reels</h2>
+  <div class="empty">Discover short videos and exciting content. Coming soon.</div>
+ </div>
+</section>
+
+<section id="groups" class="page hidden">
+ <div class="card">
+  <h2 class="page-title">🌐 Communities</h2>
+  <div class="empty">Create and join communities. Coming soon.</div>
+ </div>
+</section>
+
+<section id="notifications" class="page hidden">
+ <div class="card">
+  <h2 class="page-title">🔔 Notifications</h2>
+  <div class="empty">Your notifications will appear here.</div>
+ </div>
+</section>
+
+<section id="profile" class="page hidden">
+ <div class="card">
+  <div class="avatar" style="width:75px;height:75px">O</div>
+  <h2>ORVEX SOCIAL</h2>
+  <p style="color:var(--muted)">Your profile will appear here after account registration.</p>
+  <button class="primary" onclick="alert('Account registration will be connected in the next stage.')">Create Account</button>
+ </div>
+</section>
+
+</main>
+
+<aside class="right">
+ <div class="card">
+  <h3>Welcome to ORVEX</h3>
+  <p>Connect, share, chat and discover a new world of social networking.</p>
+  <button class="primary" style="width:100%" onclick="alert('Registration will be connected in the next stage.')">Join ORVEX</button>
+ </div>
+ <div class="card">
+  <h3>Coming Soon</h3>
+  <p>✦ ORVEX Messages</p>
+  <p>✦ ORVEX Reels</p>
+  <p>✦ ORVEX Communities</p>
+  <p>✦ Instagram Integration</p>
+  <p>✦ ORVEX AI</p>
+ </div>
+</aside>
+
+</div>
+
+<footer>
+ORVEX SOCIAL · A NEW WAY TO CONNECT<br>
+Created by ORVEX Technologies
+</footer>
+
+<nav class="mobile-nav">
+ <button class="active" onclick="showPage('home')">⌂</button>
+ <button onclick="showPage('friends')">♧</button>
+ <button onclick="openComposer()">＋</button>
+ <button onclick="showPage('videos')">▷</button>
+ <button onclick="showPage('profile')">◉</button>
+</nav>
+
+<div id="composerModal" class="modal hidden">
+ <div class="modal-content">
+  <h3>Create a post</h3>
+  <textarea id="postText" placeholder="What's on your mind?"></textarea>
+  <input type="file" id="postImage" accept="image/*,video/*">
+  <div class="modal-actions">
+   <button class="secondary" onclick="closeComposer()">Cancel</button>
+   <button class="primary" onclick="publishPost()">Publish</button>
+  </div>
+ </div>
+</div>
+
+<script>
+let posts = [];
+
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+
+ document.querySelectorAll('.side button,.mobile-nav button')
+ .forEach(b=>b.classList.remove('active'));
+
+ const pages=['home','friends','messages','videos','groups','notifications','profile'];
+ const index=pages.indexOf(page);
+ if(index>=0){
+  const desktop=document.querySelectorAll('.side button')[index];
+  if(desktop) desktop.classList.add('active');
+  const mobile=document.querySelectorAll('.mobile-nav button');
+  const map={home:0,friends:1,videos:3,profile:4};
+  if(mobile[map[page]]) mobile[map[page]].classList.add('active');
+ }
+}
+
+function openComposer(){
+ document.getElementById('composerModal').classList.remove('hidden');
+}
+
+function closeComposer(){
+ document.getElementById('composerModal').classList.add('hidden');
+}
+
+function publishPost(){
+ const text=document.getElementById('postText').value.trim();
+ const file=document.getElementById('postImage').files[0];
+
+ if(!text && !file){
+  alert('Write something or choose a picture/video first.');
+  return;
+ }
+
+ const post={text,media:file?URL.createObjectURL(file):null,
+  type:file?(file.type.startsWith('video/')?'video':'image'):null,
+  likes:0};
+
+ posts.unshift(post);
+ renderPosts();
+ document.getElementById('postText').value='';
+ document.getElementById('postImage').value='';
+ closeComposer();
+ showPage('home');
+}
+
+function renderPosts(){
+ const feed=document.getElementById('feed');
+ feed.innerHTML='';
+
+ if(posts.length===0){
+  feed.innerHTML='<div class="card empty">Welcome to ORVEX SOCIAL.<br>Your social feed is ready for your first post!</div>';
+  return;
+ }
+
+ posts.forEach((post,index)=>{
+  const card=document.createElement('article');
+  card.className='card';
+
+  const head=document.createElement('div');
+  head.className='post-head';
+  head.innerHTML='<div class="profile"><div class="avatar">O</div><div><b>ORVEX Member</b><br><small>Just now</small></div></div><span>•••</span>';
+  card.appendChild(head);
+
+  if(post.text){
+   const p=document.createElement('div');
+   p.className='post-text';
+   p.textContent=post.text;
+   card.appendChild(p);
+  }
+
+  if(post.media){
+   const media=document.createElement(post.type==='video'?'video':'img');
+   media.className='post-image';
+   media.src=post.media;
+   if(post.type==='video'){
+    media.controls=true;
+   }
+   card.appendChild(media);
+  }
+
+  const stats=document.createElement('div');
+  stats.className='post-stats';
+  stats.textContent=post.likes+' likes';
+  card.appendChild(stats);
+
+  const actions=document.createElement('div');
+  actions.className='post-buttons';
+  const like=document.createElement('button');
+  like.textContent='♡ Like';
+  like.onclick=()=>{
+   post.likes++;
+   renderPosts();
+  };
+  const comment=document.createElement('button');
+  comment.textContent='💬 Comment';
+  comment.onclick=()=>alert('Comments will be enabled with the backend.');
+  const share=document.createElement('button');
+  share.textContent='↗ Share';
+  share.onclick=()=>sharePost(post);
+  actions.append(like,comment,share);
+  card.appendChild(actions);
+  feed.appendChild(card);
+ });
+}
+
+async function sharePost(post){
+ const text=post.text||'Check out this post on ORVEX SOCIAL!';
+ if(navigator.share){
+  try{await navigator.share({title:'ORVEX SOCIAL',text});}catch(e){}
+ }else{
+  alert(text);
+ }
+}
+
+document.getElementById('search').addEventListener('keydown',e=>{
+ if(e.key==='Enter'){
+  alert('People search will be connected to the database.');
+ }
+});
+
+renderPosts();
+</script>
+
+</body>
+</html>
