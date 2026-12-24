@@ -569,9 +569,27 @@ async function loadFeed(){
   postComments.forEach(c=>{
    const comment=document.createElement('div');
    comment.className='comment';
-   comment.textContent=c.content;
+
+   const commenter=profileMap[c.user_id]||{};
+   const personName=document.createElement('strong');
+
+   personName.textContent=
+     commenter.full_name ||
+     commenter.username ||
+     'ORVEX Member';
+
+   personName.style.display='block';
+   personName.style.color='#39d5e6';
+   personName.style.marginBottom='6px';
+
+   const commentText=document.createElement('div');
+   commentText.textContent=c.content;
+   commentText.style.color='#ffffff';
+   commentText.style.lineHeight='1.5';
+
+   comment.append(personName,commentText);
    commentArea.append(comment);
-  });
+});
 
   const form=document.createElement('div');
   form.className='comment-form';
