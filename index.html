@@ -405,9 +405,16 @@ function updateProfileDisplay(){
 
 window.showPage=(page,button)=>{
  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+
  $(page).classList.remove('hidden');
+
  document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));
+
  if(button)button.classList.add('active');
+
+ if(page==='friends'){
+   loadFriends();
+ }
 };
 
 window.openComposer=()=> $('composerModal').classList.remove('hidden');
@@ -733,7 +740,15 @@ supabase.auth.onAuthStateChange((event, session) => {
  // ORVEX SOCIAL — FRIENDS & FOLLOWERS
 
 let orvexPeople = [];
-
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+     }
 async function loadFriends() {
   if (!currentUser) return;
 
