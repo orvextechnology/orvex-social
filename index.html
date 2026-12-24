@@ -921,6 +921,74 @@ function searchPeople() {
 window.searchPeople = searchPeople;
 window.loadFriends = loadFriends;
 window.toggleFollow = toggleFollow;
+ // VIEW ANOTHER USER'S PROFILE
+
+let selectedPersonId = null;
+
+async function viewPersonProfile(userId) {
+  selectedPersonId = userId;
+
+  const card = $('personProfileCard');
+  card.classList.remove('hidden');
+
+  $('personName').textContent = 'Loading profile...';
+  $('personUsername').textContent = '';
+  $('personBio').textContent = '';
+  $('personStats').textContent = '';
+
+  card.scrollIntoView({ behavior: 'smooth' });
+
+  const { data: person, error } = await supabase
+    .from('profiles')
+    .select('id, full_name, username, bio')
+    .eq('id', userId)
+    .single();
+
+  if (error || !person) {
+    $('personName').textContent = 'Could not load profile';
+    return;
+  }
+
+  const { count: followers } = await supabase
+    .from('follows')
+    .select('*', { count: 'exact', head: true })
+    .eq('following_id', userId);
+
+  const { count: following } = await supabase
+    .from('follows')
+    .select('*', { count: 'exact', head: true })
+    .eq('follower_id', userId);
+
+  const name = person.full_name || person.username || 'ORVEX User';
+
+  $('personName').textContent = name;
+  $('personUsername').textContent =
+    person.username ? '@' + person.username : '';
+
+  $('personBio').textContent =
+    person.bio || 'No bio added yet.';
+
+  $('personAvatar').textContent = name.charAt(0).toUpperCase();
+
+  $('personStats').textContent =
+    (followers ?? 0) + ' Followers · ' +
+    (following ?? 0) + ' Following';
+}
+
+function closePersonProfile() {
+  $('personProfileCard').classList.add('hidden');
+  selectedPersonId = null;
+}
+
+function messagePerson() {
+  if (!selectedPersonId) return;
+
+  alert('Private messaging is our next feature to build!');
+}
+
+window.viewPersonProfile = viewPersonProfile;
+window.closePersonProfile = closePersonProfile;
+window.messagePerson = messagePerson;
 </script>
 
 </body>
