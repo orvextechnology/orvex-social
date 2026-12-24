@@ -720,6 +720,160 @@ supabase.auth.onAuthStateChange((event,session)=>{
   $('authSection').classList.remove('hidden');
  }
 });
+ // ORVEX SOCIAL — FRIENDS & FOLLOWERS
+
+let orvexPeople = [];
+
+async function loadFriends() {
+  if (!currentUser) return;
+
+  const peopleBox = document.getElementById("peopleList");
+  const followersBox = document.getElementById("followersList");
+  const followingBox = document.getElementById("followingList");
+
+  peopleBox.innerHTML = "Loading people...";
+  followersBox.innerHTML = "Loading followers...";
+  followingBox.innerHTML = "Loading following...";
+
+  const { data: people, error } = await supabase
+    .from("profiles")
+    .select("id, username, full_name, avatar_url")
+    .neq("id", currentUser.id)
+    .order("full_name");
+
+  if (error) {
+    peopleBox.innerHTML = "Could not load people.";
+    return;
+  }
+
+  orvexPeople = people || [];
+  await displayPeople(orvexPeople);
+
+  const { data: followers } = await supabase
+    .from("follows")
+    .select("follower_id")
+    .eq("following_id", currentUser.id);
+
+  const { data: following } = await supabase
+    .from("follows")
+    .select("following_id")
+    .eq("follower_id", currentUser.id);
+
+  await displayConnections(followers || [], "follower_id", followersBox);
+  await displayConnections(following || [], "following_id", followingBox);
+}
+
+async function displayPeople(people) {
+  const box = document.getElementById("peopleList");
+
+  if (!people.length) {
+    box.innerHTML = "No other users found yet.";
+    return;
+  }
+
+  const { data: following } = await supabase
+    .from("follows")
+    .select("following_id")
+    .eq("follower_id", currentUser.id);
+
+  const followingIds = (following || []).map(item => item.following_id);
+
+  box.innerHTML = people.map(person => {
+    const name = person.full_name || person.username || "ORVEX User";
+    const username = person.username ? "@" + person.username : "";
+    const isFollowing = followingIds.includes(person.id);
+
+    return `
+      <div class="card">
+        <strong>${escapeHTML(name)}</strong>
+        <p class="muted">${escapeHTML(username)}</p>
+        <button onclick="toggleFollow('${person.id}')">
+          ${isFollowing ? "Following" : "Follow"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+async function displayConnections(rows, field, box) {
+  if (!rows.length) {
+    box.innerHTML = '<p class="muted">No connections yet.</p>';
+    return;
+  }
+
+  const ids = rows.map(row => row[field]);
+
+  const { data: profiles, error } = await supabase
+    .from("profiles")
+    .select("id, username, full_name")
+    .in("id", ids);
+
+  if (error || !profiles?.length) {
+    box.innerHTML = '<p class="muted">Could not load connections.</p>';
+    return;
+  }
+
+  box.innerHTML = profiles.map(person => `
+    <div class="card">
+      <strong>${escapeHTML(person.full_name || person.username || "ORVEX User")}</strong>
+      <p class="muted">${escapeHTML(person.username ? "@" + person.username : "")}</p>
+    </div>
+  `).join("");
+}
+
+async function toggleFollow(userId) {
+  if (!currentUser) return;
+
+  const { data: existing } = await supabase
+    .from("follows")
+    .select("follower_id")
+    .eq("follower_id", currentUser.id)
+    .eq("following_id", userId)
+    .maybeSingle();
+
+  if (existing) {
+    const { error } = await supabase
+      .from("follows")
+      .delete()
+      .eq("follower_id", currentUser.id)
+      .eq("following_id", userId);
+
+    if (error) {
+      alert("Could not unfollow this user.");
+      return;
+    }
+  } else {
+    const { error } = await supabase
+      .from("follows")
+      .insert({
+        follower_id: currentUser.id,
+        following_id: userId
+      });
+
+    if (error) {
+      alert("Could not follow this user.");
+      return;
+    }
+  }
+
+  await loadFriends();
+}
+
+function searchPeople() {
+  const search = document.getElementById("friendSearch").value
+    .toLowerCase().trim();
+
+  const filtered = orvexPeople.filter(person =>
+    (person.full_name || "").toLowerCase().includes(search) ||
+    (person.username || "").toLowerCase().includes(search)
+  );
+
+  displayPeople(filtered);
+}
+
+window.searchPeople = searchPeople;
+window.loadFriends = loadFriends;
+window.toggleFollow = toggleFollow;
 </script>
 
 </body>
