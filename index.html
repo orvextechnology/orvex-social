@@ -162,8 +162,37 @@ footer{padding-bottom:75px}
 </section>
 
 <section id="friends" class="page hidden">
- <div class="card"><h2>👥 Friends</h2>
- <p class="muted">Discover and connect with people.</p></div>
+
+ <div class="card">
+  <h2>👥 Discover People</h2>
+  <p class="muted">Find and connect with people on ORVEX SOCIAL.</p>
+
+  <input id="friendSearch"
+   placeholder="Search by name or username..."
+   oninput="searchPeople()">
+ </div>
+
+ <div class="card">
+  <h3>🌍 People on ORVEX</h3>
+  <div id="peopleList">
+   <p class="muted">Loading people...</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>👥 My Followers</h3>
+  <div id="followersList">
+   <p class="muted">Loading followers...</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>➡️ Following</h3>
+  <div id="followingList">
+   <p class="muted">Loading following...</p>
+  </div>
+ </div>
+
 </section>
 
 <section id="messages" class="page hidden">
