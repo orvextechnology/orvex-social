@@ -713,18 +713,20 @@ if(session){
  await startApp();
 }
 
-supabase.auth.onAuthStateChange((event,session)=>{
+supabase.auth.onAuthStateChange((event, session) => {
 
- if(session?.user && (event==='SIGNED_IN' || event==='INITIAL_SESSION')){
-  currentUser = session.user;
+ if (session?.user) {
+   currentUser = session.user;
 
-  loadFriends();
+   setTimeout(() => {
+     loadFriends();
+   }, 500);
  }
 
- if(event==='SIGNED_OUT'){
-  currentUser=null;
-  $('app').classList.add('hidden');
-  $('authSection').classList.remove('hidden');
+ if (event === 'SIGNED_OUT') {
+   currentUser = null;
+   $('app').classList.add('hidden');
+   $('authSection').classList.remove('hidden');
  }
 
 });
