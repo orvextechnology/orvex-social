@@ -1027,6 +1027,192 @@ function messagePerson() {
 window.viewPersonProfile = viewPersonProfile;
 window.closePersonProfile = closePersonProfile;
 window.messagePerson = messagePerson;
+ 
+// ORVEX SOCIAL PRIVATE MESSAGING
+
+let selectedChatUserId = null;
+
+async function loadConversations() {
+  const box = $('conversationList');
+  const { data: authData } = await supabase.auth.getUser();
+  const user = authData?.user;
+
+  if (!user) return;
+
+  box.innerHTML = '<p class="muted">Loading conversations...</p>';
+
+  const { data: messages, error } = await supabase
+    .from('direct_messages')
+    .select('*')
+    .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    box.innerHTML = '<p class="muted">Could not load messages.</p>';
+    return;
+  }
+
+  const latest = new Map();
+
+  (messages || []).forEach(message => {
+    const otherId = message.sender_id === user.id
+      ? message.receiver_id
+      : message.sender_id;
+
+    if (!latest.has(otherId)) {
+      latest.set(otherId, message);
+    }
+  });
+
+  const ids = [...latest.keys()];
+
+  if (!ids.length) {
+    box.innerHTML = '<p class="muted">No conversations yet. Visit a friend's profile to start chatting.</p>';
+    return;
+  }
+
+  const { data: profiles } = await supabase
+    .from('profiles')
+    .select('id, username, full_name')
+    .in('id', ids);
+
+  if (!profiles?.length) {
+    box.innerHTML = '<p class="muted">No conversations found.</p>';
+    return;
+  }
+
+  box.innerHTML = profiles.map(person => {
+    const message = latest.get(person.id);
+    const name = person.full_name || person.username || 'ORVEX User';
+
+    return `
+      <div class="card">
+        <strong>${escapeHTML(name)}</strong>
+        <p class="muted">${escapeHTML(message.content.slice(0, 60))}</p>
+        <button class="primary" onclick="openChat('${person.id}')">
+          Open Chat
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+async function openChat(personId) {
+  selectedChatUserId = personId;
+
+  $('conversationList').style.display = 'none';
+  $('chatWindow').classList.remove('hidden');
+  $('chatPersonName').textContent = 'Loading...';
+  $('chatMessages').innerHTML = '<p class="muted">Loading messages...</p>';
+
+  showPage('messages');
+
+  const { data: person } = await supabase
+    .from('profiles')
+    .select('full_name, username')
+    .eq('id', personId)
+    .single();
+
+  $('chatPersonName').textContent =
+    person?.full_name || person?.username || 'ORVEX User';
+
+  await loadChatMessages();
+}
+
+async function loadChatMessages() {
+  const { data: authData } = await supabase.auth.getUser();
+  const user = authData?.user;
+
+  if (!user || !selectedChatUserId) return;
+
+  const { data: messages, error } = await supabase
+    .from('direct_messages')
+    .select('*')
+    .or(
+      `and(sender_id.eq.${user.id},receiver_id.eq.${selectedChatUserId}),and(sender_id.eq.${selectedChatUserId},receiver_id.eq.${user.id})`
+    )
+    .order('created_at', { ascending: true });
+
+  const box = $('chatMessages');
+
+  if (error) {
+    box.innerHTML = '<p class="muted">Could not load messages.</p>';
+    return;
+  }
+
+  if (!messages?.length) {
+    box.innerHTML = '<p class="muted">Start your conversation!</p>';
+    return;
+  }
+
+  box.innerHTML = messages.map(message => {
+    const mine = message.sender_id === user.id;
+
+    return `
+      <div style="text-align:${mine ? 'right' : 'left'};margin:10px 0">
+        <span style="display:inline-block;padding:10px 14px;
+          border-radius:12px;max-width:85%;
+          background:${mine ? '#8b5cf6' : '#29243a'};
+          color:white;overflow-wrap:anywhere">
+          ${escapeHTML(message.content)}
+        </span>
+        <div class="muted" style="font-size:11px">
+          ${new Date(message.created_at).toLocaleString()}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+  const input = $('messageInput');
+  const content = input.value.trim();
+
+  if (!content || !selectedChatUserId) return;
+
+  const { data: authData } = await supabase.auth.getUser();
+  const user = authData?.user;
+
+  if (!user) return;
+
+  const { error } = await supabase
+    .from('direct_messages')
+    .insert({
+      sender_id: user.id,
+      receiver_id: selectedChatUserId,
+      content: content
+    });
+
+  if (error) {
+    alert('Message could not be sent. Please try again.');
+    return;
+  }
+
+  input.value = '';
+  await loadChatMessages();
+  await loadConversations();
+}
+
+function closeChat() {
+  selectedChatUserId = null;
+  $('chatWindow').classList.add('hidden');
+  $('conversationList').style.display = 'block';
+  loadConversations();
+}
+
+function messagePerson() {
+  if (!selectedPersonId) return;
+  openChat(selectedPersonId);
+}
+
+window.loadConversations = loadConversations;
+window.openChat = openChat;
+window.sendMessage = sendMessage;
+window.closeChat = closeChat;
+window.messagePerson = messagePerson;
+
 </script>
 
 </body>
