@@ -211,10 +211,37 @@ footer{padding-bottom:75px}
 </div>
 </section>
 
+
 <section id="messages" class="page hidden">
- <div class="card"><h2>💬 Messages</h2>
- <p class="muted">Private messaging will be added in the next stage.</p></div>
+  <div class="card">
+    <h2>💬 Private Messages</h2>
+    <p class="muted">Chat privately with your friends on ORVEX SOCIAL.</p>
+  </div>
+
+  <div class="card">
+    <h3>Your Conversations</h3>
+    <div id="conversationList">
+      <p class="muted">Your conversations will appear here.</p>
+    </div>
+  </div>
+
+  <div class="card hidden" id="chatWindow">
+    <button class="secondary" onclick="closeChat()">← Back</button>
+    <h3 id="chatPersonName">Chat</h3>
+
+    <div id="chatMessages"
+      style="height:300px;overflow-y:auto;padding:10px">
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <input id="messageInput"
+        placeholder="Write a message..."
+        style="flex:1">
+      <button class="primary" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
 </section>
+
 
 <section id="videos" class="page hidden">
  <div class="card"><h2>▶ Videos & Reels</h2>
