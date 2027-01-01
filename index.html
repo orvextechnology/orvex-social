@@ -7,21 +7,390 @@
 <meta name="description" content="ORVEX SOCIAL - Connect, Share, Chat and Discover.">
 <title>ORVEX SOCIAL</title>
 <style>
-:root{--bg:#100e19;--panel:#1b1828;--panel2:#242035;--purple:#8b5cf6;--cyan:#39d5e6;--muted:#aaa5bb;--border:#302b40}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}
-header{height:65px;background:#171421;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 15px;position:sticky;top:0;z-index:10}
-.logo{font-size:21px;font-weight:900}.logo span{color:var(--purple)}.header-right{display:flex;gap:10px}.header-right button{background:var(--panel2);color:white;border:0;border-radius:50%;width:40px;height:40px}
-.layout{max-width:1100px;margin:20px auto;padding:0 12px;display:grid;grid-template-columns:190px minmax(0,650px);gap:18px}.side{position:sticky;top:85px;height:fit-content}.side button{width:100%;padding:14px;background:none;border:0;color:white;text-align:left;border-radius:10px;font-size:15px}.side button.active,.side button:hover{background:var(--panel2);color:var(--cyan)}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:15px}.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(130deg,var(--purple),var(--cyan));display:grid;place-items:center;font-weight:bold;flex-shrink:0}
-.profile{display:flex;align-items:center;gap:10px}small,.muted{color:var(--muted)}input,textarea{background:var(--panel2);color:white;border:1px solid var(--border);padding:13px;border-radius:10px;outline:none;width:100%}textarea{resize:vertical;min-height:90px}
-.primary{background:linear-gradient(120deg,var(--purple),#6541d8);border:0;color:white;padding:12px 18px;border-radius:10px;font-weight:bold}.secondary{background:var(--panel2);color:white;border:1px solid var(--border);padding:11px;border-radius:10px}.full{width:100%}
-.form{max-width:420px;margin:50px auto;padding:15px}.form h1{text-align:center}.form p{text-align:center;color:var(--muted)}.form input{margin:7px 0}.hidden{display:none!important}
-.stories{display:flex;gap:12px;overflow-x:auto}.story{text-align:center;min-width:65px;font-size:12px;color:var(--muted)}.story .avatar{margin:0 auto 7px;border:3px solid var(--purple);width:57px;height:57px}
-.composer{display:flex;gap:10px;align-items:center}.composer input{border-radius:30px}.post-head{display:flex;justify-content:space-between;align-items:center}.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:15px 0}.post-media{width:100%;max-height:450px;object-fit:contain;border-radius:10px;background:#111}
-.post-actions{display:flex;justify-content:space-around;border-top:1px solid var(--border);padding-top:12px;margin-top:12px}.post-actions button{background:none;border:0;color:var(--muted)}.post-actions button.liked{color:var(--purple)}.stats{font-size:12px;color:var(--muted);padding-top:10px}.comment{padding:9px;background:var(--panel2);border-radius:9px;margin-top:8px;font-size:13px}.comment-form{display:flex;gap:7px;margin-top:10px}.comment-form input{min-width:0}
-.modal{position:fixed;inset:0;background:#000c;z-index:30;display:grid;place-items:center;padding:15px}.modal-content{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:20px;width:min(440px,100%)}.modal-content input,.modal-content textarea{margin:7px 0}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.notice{padding:12px;border-radius:10px;background:var(--panel2);color:var(--cyan);margin:10px 0;font-size:13px;overflow-wrap:anywhere}.mobile-nav{display:none}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-.people-row{padding:10px;background:var(--panel2);border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-@media(max-width:650px){.layout{display:block;margin:10px auto;padding:0 9px}.side{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:60px;background:#171421;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:15}.mobile-nav button{background:none;border:0;color:white;font-size:20px}footer{padding-bottom:75px}}
+
+:root{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --panel2:#f5f5f5;
+  --purple:#0095f6;
+  --cyan:#0095f6;
+  --muted:#737373;
+  --border:#dbdbdb;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#fff;
+  color:#262626;
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:14px;
+}
+
+button,input,textarea{font:inherit}
+button{cursor:pointer;color:#262626}
+
+header{
+  height:60px;
+  background:#fff;
+  border-bottom:1px solid #dbdbdb;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-1px;
+  color:#262626;
+}
+
+.logo span{color:#262626}
+
+.header-right{display:flex;gap:12px}
+
+.header-right button{
+  background:none;
+  border:0;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  font-size:22px;
+}
+
+.layout{
+  max-width:975px;
+  margin:25px auto;
+  padding:0 15px;
+  display:grid;
+  grid-template-columns:220px minmax(0,630px);
+  gap:35px;
+}
+
+.side{
+  position:sticky;
+  top:80px;
+  height:fit-content;
+}
+
+.side button{
+  width:100%;
+  padding:15px 13px;
+  background:none;
+  border:0;
+  color:#262626;
+  text-align:left;
+  border-radius:8px;
+  font-size:15px;
+  margin-bottom:5px;
+}
+
+.side button.active,
+.side button:hover{
+  background:#f5f5f5;
+  font-weight:bold;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #dbdbdb;
+  border-radius:4px;
+  padding:15px;
+  margin-bottom:15px;
+}
+
+.avatar{
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  background:#eee;
+  color:#262626;
+  border:1px solid #dbdbdb;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+  flex-shrink:0;
+}
+
+.profile{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+small,.muted{color:#737373}
+
+input,textarea{
+  background:#fafafa;
+  color:#262626;
+  border:1px solid #dbdbdb;
+  padding:13px;
+  border-radius:5px;
+  outline:none;
+  width:100%;
+}
+
+input:focus,textarea:focus{border-color:#a8a8a8}
+
+textarea{resize:vertical;min-height:90px}
+
+.primary{
+  background:#0095f6;
+  border:0;
+  color:white;
+  padding:11px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.primary:hover{background:#1877c9}
+
+.secondary{
+  background:#efefef;
+  color:#262626;
+  border:0;
+  padding:11px;
+  border-radius:8px;
+}
+
+.full{width:100%}
+
+.form{
+  max-width:380px;
+  margin:55px auto;
+  padding:30px;
+  border:1px solid #dbdbdb;
+  border-radius:5px;
+}
+
+.form h1{text-align:center;color:#262626}
+.form p{text-align:center;color:#737373}
+.form input{margin:7px 0}
+
+.hidden{display:none!important}
+
+.stories{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  padding:5px 0 12px;
+  scrollbar-width:none;
+}
+
+.stories::-webkit-scrollbar{display:none}
+
+.story{
+  text-align:center;
+  min-width:65px;
+  font-size:11px;
+  color:#262626;
+}
+
+.story .avatar{
+  margin:0 auto 7px;
+  border:3px solid #e1306c;
+  width:62px;
+  height:62px;
+  background:#fafafa;
+}
+
+.composer{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.composer input{
+  border-radius:25px;
+  background:#fafafa;
+}
+
+.post-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.post-text{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+  margin:15px 0;
+}
+
+.post-media{
+  width:100%;
+  max-height:650px;
+  object-fit:contain;
+  border-radius:2px;
+  background:#fafafa;
+}
+
+.post-actions{
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #efefef;
+  padding-top:12px;
+  margin-top:12px;
+}
+
+.post-actions button{
+  background:none;
+  border:0;
+  color:#262626;
+  font-size:14px;
+  padding:7px;
+}
+
+.post-actions button.liked{color:#ed4956}
+
+.stats{
+  font-size:12px;
+  color:#737373;
+  padding-top:10px;
+}
+
+.comment{
+  padding:9px;
+  background:#fafafa;
+  border-radius:5px;
+  margin-top:8px;
+  font-size:13px;
+}
+
+.comment-form{
+  display:flex;
+  gap:7px;
+  margin-top:10px;
+}
+
+.comment-form input{min-width:0}
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:30;
+  display:grid;
+  place-items:center;
+  padding:15px;
+}
+
+.modal-content{
+  background:white;
+  border:1px solid #dbdbdb;
+  border-radius:12px;
+  padding:20px;
+  width:min(440px,100%);
+  color:#262626;
+}
+
+.modal-content input,
+.modal-content textarea{margin:7px 0}
+
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:12px;
+}
+
+.notice{
+  padding:12px;
+  border-radius:8px;
+  background:#f5f5f5;
+  color:#262626;
+  margin:10px 0;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.mobile-nav{display:none}
+
+footer{
+  text-align:center;
+  color:#737373;
+  font-size:11px;
+  padding:25px;
+}
+
+.people-row{
+  padding:10px;
+  background:#fafafa;
+  border-radius:8px;
+  margin:8px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:750px){
+  header{
+    height:55px;
+    padding:0 14px;
+  }
+
+  .layout{
+    display:block;
+    margin:0 auto;
+    padding:0;
+    width:100%;
+  }
+
+  .side{display:none}
+
+  main{width:100%}
+
+  .card{
+    border-left:0;
+    border-right:0;
+    border-radius:0;
+    margin-bottom:8px;
+    padding:12px;
+  }
+
+  .stories{padding-left:8px}
+
+  .mobile-nav{
+    display:flex;
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:55px;
+    background:#fff;
+    border-top:1px solid #dbdbdb;
+    justify-content:space-around;
+    align-items:center;
+    z-index:25;
+  }
+
+  .mobile-nav button{
+    background:none;
+    border:0;
+    color:#262626;
+    font-size:25px;
+    width:20%;
+    height:100%;
+  }
+
+  footer{padding-bottom:75px}
+
+  .form{margin:30px 15px}
+}
+
+@media(min-width:751px){
+  .mobile-nav{display:none!important}
+}
+
 </style>
 </head>
 <body>
