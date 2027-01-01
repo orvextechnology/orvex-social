@@ -7,415 +7,43 @@
 <meta name="description" content="ORVEX SOCIAL - Connect, Share, Chat and Discover.">
 <title>ORVEX SOCIAL</title>
 <style>
-
-:root{
-  --bg:#ffffff;
-  --panel:#ffffff;
-  --panel2:#f5f5f5;
-  --purple:#0095f6;
-  --cyan:#0095f6;
-  --muted:#737373;
-  --border:#dbdbdb;
-}
-
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:#fff;
-  color:#262626;
-  font-family:Arial,Helvetica,sans-serif;
-  font-size:14px;
-}
-
-button,input,textarea{font:inherit}
-button{cursor:pointer;color:#262626}
-
-header{
-  height:60px;
-  background:#fff;
-  border-bottom:1px solid #dbdbdb;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 20px;
-  position:sticky;
-  top:0;
-  z-index:20;
-}
-
-.logo{
-  font-size:24px;
-  font-weight:800;
-  letter-spacing:-1px;
-  color:#262626;
-}
-
-.logo span{color:#262626}
-
-.header-right{display:flex;gap:12px}
-
-.header-right button{
-  background:none;
-  border:0;
-  border-radius:50%;
-  width:40px;
-  height:40px;
-  font-size:22px;
-}
-
-.layout{
-  max-width:975px;
-  margin:25px auto;
-  padding:0 15px;
-  display:grid;
-  grid-template-columns:220px minmax(0,630px);
-  gap:35px;
-}
-
-.side{
-  position:sticky;
-  top:80px;
-  height:fit-content;
-}
-
-.side button{
-  width:100%;
-  padding:15px 13px;
-  background:none;
-  border:0;
-  color:#262626;
-  text-align:left;
-  border-radius:8px;
-  font-size:15px;
-  margin-bottom:5px;
-}
-
-.side button.active,
-.side button:hover{
-  background:#f5f5f5;
-  font-weight:bold;
-}
-
-.card{
-  background:#fff;
-  border:1px solid #dbdbdb;
-  border-radius:4px;
-  padding:15px;
-  margin-bottom:15px;
-}
-
-.avatar{
-  width:43px;
-  height:43px;
-  border-radius:50%;
-  background:#eee;
-  color:#262626;
-  border:1px solid #dbdbdb;
-  display:grid;
-  place-items:center;
-  font-weight:bold;
-  flex-shrink:0;
-}
-
-.profile{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-small,.muted{color:#737373}
-
-input,textarea{
-  background:#fafafa;
-  color:#262626;
-  border:1px solid #dbdbdb;
-  padding:13px;
-  border-radius:5px;
-  outline:none;
-  width:100%;
-}
-
-input:focus,textarea:focus{border-color:#a8a8a8}
-
-textarea{resize:vertical;min-height:90px}
-
-.primary{
-  background:#0095f6;
-  border:0;
-  color:white;
-  padding:11px 18px;
-  border-radius:8px;
-  font-weight:bold;
-}
-
-.primary:hover{background:#1877c9}
-
-.secondary{
-  background:#efefef;
-  color:#262626;
-  border:0;
-  padding:11px;
-  border-radius:8px;
-}
-
-.full{width:100%}
-
-.form{
-  max-width:380px;
-  margin:55px auto;
-  padding:30px;
-  border:1px solid #dbdbdb;
-  border-radius:5px;
-}
-
-.form h1{text-align:center;color:#262626}
-.form p{text-align:center;color:#737373}
-.form input{margin:7px 0}
-
-.hidden{display:none!important}
-
-.stories{
-  display:flex;
-  gap:16px;
-  overflow-x:auto;
-  padding:5px 0 12px;
-  scrollbar-width:none;
-}
-
-.stories::-webkit-scrollbar{display:none}
-
-.story{
-  text-align:center;
-  min-width:65px;
-  font-size:11px;
-  color:#262626;
-}
-
-.story .avatar{
-  margin:0 auto 7px;
-  border:3px solid #e1306c;
-  width:62px;
-  height:62px;
-  background:#fafafa;
-}
-
-.composer{
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
-
-.composer input{
-  border-radius:25px;
-  background:#fafafa;
-}
-
-.post-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-
-.post-text{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.6;
-  margin:15px 0;
-}
-
-.post-media{
-  width:100%;
-  max-height:650px;
-  object-fit:contain;
-  border-radius:2px;
-  background:#fafafa;
-}
-
-.post-actions{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid #efefef;
-  padding-top:12px;
-  margin-top:12px;
-}
-
-.post-actions button{
-  background:none;
-  border:0;
-  color:#262626;
-  font-size:14px;
-  padding:7px;
-}
-
-.post-actions button.liked{color:#ed4956}
-
-.stats{
-  font-size:12px;
-  color:#737373;
-  padding-top:10px;
-}
-
-.comment{
-  padding:9px;
-  background:#fafafa;
-  border-radius:5px;
-  margin-top:8px;
-  font-size:13px;
-}
-
-.comment-form{
-  display:flex;
-  gap:7px;
-  margin-top:10px;
-}
-
-.comment-form input{min-width:0}
-
-.modal{
-  position:fixed;
-  inset:0;
-  background:#0008;
-  z-index:30;
-  display:grid;
-  place-items:center;
-  padding:15px;
-}
-
-.modal-content{
-  background:white;
-  border:1px solid #dbdbdb;
-  border-radius:12px;
-  padding:20px;
-  width:min(440px,100%);
-  color:#262626;
-}
-
-.modal-content input,
-.modal-content textarea{margin:7px 0}
-
-.modal-actions{
-  display:flex;
-  justify-content:flex-end;
-  gap:10px;
-  margin-top:12px;
-}
-
-.notice{
-  padding:12px;
-  border-radius:8px;
-  background:#f5f5f5;
-  color:#262626;
-  margin:10px 0;
-  font-size:13px;
-  overflow-wrap:anywhere;
-}
-
-.mobile-nav{display:none}
-
-footer{
-  text-align:center;
-  color:#737373;
-  font-size:11px;
-  padding:25px;
-}
-
-.people-row{
-  padding:10px;
-  background:#fafafa;
-  border-radius:8px;
-  margin:8px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
-@media(max-width:750px){
-  header{
-    height:55px;
-    padding:0 14px;
-  }
-
-  .layout{
-    display:block;
-    margin:0 auto;
-    padding:0;
-    width:100%;
-  }
-
-  .side{display:none}
-
-  main{width:100%}
-
-  .card{
-    border-left:0;
-    border-right:0;
-    border-radius:0;
-    margin-bottom:8px;
-    padding:12px;
-  }
-
-  .stories{padding-left:8px}
-
-  .mobile-nav{
-    display:flex;
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    height:55px;
-    background:#fff;
-    border-top:1px solid #dbdbdb;
-    justify-content:space-around;
-    align-items:center;
-    z-index:25;
-  }
-
-  .mobile-nav button{
-    background:none;
-    border:0;
-    color:#262626;
-    font-size:25px;
-    width:20%;
-    height:100%;
-  }
-
-  footer{padding-bottom:75px}
-
-  .form{margin:30px 15px}
-}
-
-@media(min-width:751px){
-  .mobile-nav{display:none!important}
-}
-
+:root{--bg:#fff;--panel:#fff;--soft:#f5f5f5;--blue:#0095f6;--muted:#737373;--border:#dbdbdb;--red:#ed4956}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#262626;font:14px Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+header{height:60px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:20}
+.logo{font-size:24px;font-weight:800;letter-spacing:-1px}.header-right{display:flex;gap:8px}.header-right button{background:none;border:0;border-radius:50%;width:40px;height:40px;font-size:22px}
+.layout{max-width:975px;margin:25px auto;padding:0 15px;display:grid;grid-template-columns:220px minmax(0,630px);gap:35px}.side{position:sticky;top:80px;height:fit-content}.side button{width:100%;padding:15px 13px;background:none;border:0;text-align:left;border-radius:8px;font-size:15px;margin-bottom:5px}.side button.active,.side button:hover{background:#f5f5f5;font-weight:bold}
+.card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:15px;margin-bottom:15px}.avatar{width:43px;height:43px;border-radius:50%;background:#eee;color:#262626;border:1px solid var(--border);display:grid;place-items:center;font-weight:bold;flex-shrink:0;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.profile{display:flex;align-items:center;gap:10px}small,.muted{color:var(--muted)}
+input,textarea{background:#fafafa;color:#262626;border:1px solid var(--border);padding:13px;border-radius:5px;outline:none;width:100%}input:focus,textarea:focus{border-color:#a8a8a8}textarea{resize:vertical;min-height:90px}
+.primary{background:var(--blue);border:0;color:#fff;padding:11px 18px;border-radius:8px;font-weight:bold}.primary:disabled{opacity:.6}.secondary{background:#efefef;color:#262626;border:0;padding:11px;border-radius:8px}.danger{background:#fff0f0;color:#d11;border:0;padding:8px 10px;border-radius:7px}.full{width:100%}
+.form{max-width:380px;margin:55px auto;padding:30px;border:1px solid var(--border);border-radius:5px}.form h1{text-align:center}.form p{text-align:center;color:var(--muted)}.form input{margin:7px 0}.hidden{display:none!important}
+.stories{display:flex;gap:16px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}.story{border:0;background:none;text-align:center;min-width:65px;font-size:11px;max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.story .avatar{margin:0 auto 7px;border:3px solid #e1306c;width:62px;height:62px;background:#fafafa}.story.add .avatar{border:2px dashed var(--blue);font-size:25px}
+.composer{display:flex;gap:10px;align-items:center}.composer input{border-radius:25px;background:#fafafa}.post-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;margin:15px 0}.post-media{width:100%;max-height:650px;object-fit:contain;border-radius:2px;background:#fafafa}.post-actions{display:flex;justify-content:space-between;border-top:1px solid #efefef;padding-top:10px;margin-top:10px;gap:4px}.post-actions button{background:none;border:0;font-size:14px;padding:7px}.post-actions button.liked{color:var(--red)}.stats{font-size:12px;color:var(--muted);padding-top:10px}.stats button{border:0;background:none;color:inherit;padding:0}.comment{padding:9px;background:#fafafa;border-radius:5px;margin-top:8px;font-size:13px}.comment-form{display:flex;gap:7px;margin-top:10px}.comment-form input{min-width:0}.modal{position:fixed;inset:0;background:#0008;z-index:40;display:grid;place-items:center;padding:15px}.modal-content{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto;color:#262626}.modal-content input,.modal-content textarea{margin:7px 0}.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.notice{padding:12px;border-radius:8px;background:#f5f5f5;margin:10px 0;font-size:13px;overflow-wrap:anywhere}.people-row{padding:10px;background:#fafafa;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mobile-nav{display:none}.click-name{border:0;background:none;padding:0;font-weight:bold;text-align:left}.story-viewer{position:relative;background:#111;color:white;height:min(75vh,650px);display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden}.story-viewer img,.story-viewer video{max-width:100%;max-height:100%;object-fit:contain}.story-top{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;justify-content:space-between;align-items:center}.story-top button{background:#0008;color:#fff;border:0;padding:8px;border-radius:8px}.notification{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #eee}.notification.unread{background:#f0f8ff}.notification p{margin:0;line-height:1.4}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:750px){header{height:55px;padding:0 14px}.layout{display:block;margin:0 auto;padding:0;width:100%}.side{display:none}main{width:100%}.card{border-left:0;border-right:0;border-radius:0;margin-bottom:8px;padding:12px}.stories{padding-left:8px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;height:55px;background:#fff;border-top:1px solid var(--border);justify-content:space-around;align-items:center;z-index:25}.mobile-nav button{background:none;border:0;font-size:23px;width:16.6%;height:100%}footer{padding-bottom:75px}.form{margin:30px 15px}}
+@media(min-width:751px){.mobile-nav{display:none!important}}
 </style>
 </head>
 <body>
-<header><div class="logo">ORVEX<span> SOCIAL</span></div><div class="header-right"><button onclick="loadFeed()">↻</button><button onclick="logout()">⇥</button></div></header>
-<section id="authSection"><div class="form card">
-<h1>ORVEX SOCIAL</h1><p>Connect. Share. Discover.</p>
-<div id="loginForm"><h3>Welcome back</h3><input id="loginEmail" type="email" placeholder="Email address" autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password"><button class="primary full" onclick="login()">Log In</button><p>Don't have an account? <a href="#" onclick="showSignup();return false" style="color:var(--cyan)">Create account</a></p></div>
-<div id="signupForm" class="hidden"><h3>Create your account</h3><input id="fullName" placeholder="Full name" autocomplete="name"><input id="username" placeholder="Username"><input id="signupEmail" type="email" placeholder="Email address" autocomplete="email"><input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)" autocomplete="new-password"><button class="primary full" onclick="signup()">Create Account</button><p>Already registered? <a href="#" onclick="showLogin();return false" style="color:var(--cyan)">Log in</a></p></div>
-<div id="authMessage" class="notice hidden" role="status"></div></div></section>
-<div id="app" class="hidden"><div class="layout">
-<aside class="side">
-<button class="active" onclick="showPage('home',this)">🏠 Home</button><button onclick="showPage('friends',this)">👥 Friends</button><button onclick="showPage('messages',this)">💬 Messages</button><button onclick="showPage('videos',this)">▶ Videos</button><button onclick="showPage('groups',this)">🌐 Communities</button><button onclick="showPage('profile',this)">👤 My Profile</button><button onclick="logout()">↪ Logout</button>
-</aside><main>
-<section id="home" class="page"><div class="card"><div class="stories"><div class="story"><div class="avatar">+</div>Add Story</div><div class="story"><div class="avatar">O</div>ORVEX</div><div class="story"><div class="avatar">S</div>Social</div><div class="story"><div class="avatar">M</div>Moments</div></div></div>
+<header><div class="logo">ORVEX<span> SOCIAL</span></div><div class="header-right"><button title="Refresh" onclick="refreshApp()">↻</button><button title="Notifications" onclick="showPage('notifications')">♡</button><button title="Log out" onclick="logout()">⇥</button></div></header>
+<section id="authSection"><div class="form card"><h1>ORVEX SOCIAL</h1><p>Connect. Share. Discover.</p>
+<div id="loginForm"><h3>Welcome back</h3><input id="loginEmail" type="email" placeholder="Email address" autocomplete="email"><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password"><button class="primary full" onclick="login()">Log In</button><p>Don't have an account? <a href="#" onclick="showSignup();return false">Create account</a></p></div>
+<div id="signupForm" class="hidden"><h3>Create your account</h3><input id="fullName" placeholder="Full name"><input id="username" placeholder="Username"><input id="signupEmail" type="email" placeholder="Email address"><input id="signupPassword" type="password" placeholder="Password (minimum 8 characters)"><button class="primary full" onclick="signup()">Create Account</button><p>Already registered? <a href="#" onclick="showLogin();return false">Log in</a></p></div><div id="authMessage" class="notice hidden"></div></div></section>
+<div id="app" class="hidden"><div class="layout"><aside class="side">
+<button class="active" onclick="showPage('home',this)">🏠 Home</button><button onclick="showPage('friends',this)">👥 Friends</button><button onclick="showPage('messages',this)">💬 Messages</button><button onclick="showPage('videos',this)">▶ Reels</button><button onclick="showPage('notifications',this)">♡ Notifications <span id="notificationBadge"></span></button><button onclick="showPage('groups',this)">🌐 Communities</button><button onclick="showPage('profile',this)">👤 My Profile</button><button onclick="logout()">↪ Logout</button></aside><main>
+<section id="home" class="page"><div class="card"><div class="stories" id="storiesList"><button class="story add" onclick="chooseStory()"><div class="avatar">+</div>Add Story</button></div></div>
 <div class="card"><div class="composer"><div class="avatar" id="smallAvatar">O</div><input placeholder="What's on your mind?" onclick="openComposer()" readonly></div><div class="post-actions"><button onclick="openComposer()">📷 Photo</button><button onclick="openComposer()">🎬 Video</button><button onclick="openComposer()">✍️ Write</button></div></div><div id="feed"><div class="card muted">Loading posts...</div></div></section>
-<section id="friends" class="page hidden"><div class="card"><h2>👥 Discover People</h2><p class="muted">Find and connect with people on ORVEX SOCIAL.</p><input id="friendSearch" placeholder="Search by name or username..." oninput="searchPeople()"></div><div class="card"><h3>🌍 People on ORVEX</h3><div id="peopleList">Loading people...</div></div><div class="card"><h3>👥 My Followers</h3><div id="followersList">Loading followers...</div></div><div class="card"><h3>➡️ Following</h3><div id="followingList">Loading following...</div></div>
-<div id="personProfileCard" class="card hidden"><button class="secondary" onclick="closePersonProfile()">← Back</button><div style="text-align:center;padding:20px"><div class="avatar" id="personAvatar" style="margin:auto;width:75px;height:75px;font-size:25px">O</div><h2 id="personName">User Name</h2><p id="personUsername" class="muted"></p><p id="personBio" class="muted"></p><div id="personSocialLinks" class="notice hidden"></div><div class="stats" id="personStats"></div><div class="stats" id="personLikeCount"></div><button class="primary" id="profileLikeButton" onclick="toggleProfileLike()">♡ Like Profile</button> <button class="secondary" onclick="messagePerson()">💬 Message</button></div></div></section>
-<section id="messages" class="page hidden"><div class="card"><h2>💬 Private Messages</h2><p class="muted">Chat privately with people on ORVEX SOCIAL.</p></div><div class="card" id="conversationCard"><h3>Your Conversations</h3><div id="conversationList">Your conversations will appear here.</div></div><div class="card hidden" id="chatWindow"><button class="secondary" onclick="closeChat()">← Back</button><h3 id="chatPersonName">Chat</h3><div id="chatMessages" style="height:300px;overflow-y:auto;padding:10px"></div><div style="display:flex;gap:8px"><input id="messageInput" placeholder="Write a message..." style="flex:1"><button class="primary" onclick="sendMessage()">Send</button></div></div></section>
+<section id="friends" class="page hidden"><div class="card"><h2>👥 Discover People</h2><input id="friendSearch" placeholder="Search by name or username..." oninput="searchPeople()"></div><div class="card"><h3>🌍 People on ORVEX</h3><div id="peopleList">Loading...</div></div><div class="card"><h3>👥 My Followers</h3><div id="followersList"></div></div><div class="card"><h3>➡️ Following</h3><div id="followingList"></div></div><div id="personProfileCard" class="card hidden"><button class="secondary" onclick="closePersonProfile()">← Back</button><div style="text-align:center;padding:20px"><div class="avatar" id="personAvatar" style="margin:auto;width:75px;height:75px">O</div><h2 id="personName"></h2><p id="personUsername" class="muted"></p><p id="personBio" class="muted"></p><div id="personSocialLinks" class="notice hidden"></div><div class="stats" id="personStats"></div><div class="stats" id="personLikeCount"></div><button class="primary" id="profileLikeButton" onclick="toggleProfileLike()">♡ Like Profile</button> <button class="secondary" onclick="messagePerson()">💬 Message</button></div></div></section>
+<section id="messages" class="page hidden"><div class="card"><h2>💬 Private Messages</h2><p class="muted">Chat privately with people on ORVEX SOCIAL.</p></div><div class="card" id="conversationCard"><h3>Your Conversations</h3><div id="conversationList"></div></div><div class="card hidden" id="chatWindow"><button class="secondary" onclick="closeChat()">← Back</button><h3 id="chatPersonName">Chat</h3><div id="chatMessages" style="height:300px;overflow-y:auto;padding:10px"></div><div style="display:flex;gap:8px"><input id="messageInput" placeholder="Write a message..."><button class="primary" onclick="sendMessage()">Send</button></div></div></section>
 <section id="videos" class="page hidden"><div class="card"><h2>▶ Videos & Reels</h2><p class="muted">Discover videos shared by the community.</p></div><div id="videoFeed"></div></section>
+<section id="notifications" class="page hidden"><div class="card"><h2>♡ Notifications</h2><button class="secondary" onclick="markNotificationsRead()">Mark all as read</button><div id="notificationList">Loading...</div></div></section>
 <section id="groups" class="page hidden"><div class="card"><h2>🌐 Communities</h2><p class="muted">Community groups are coming soon.</p></div></section>
-<section id="profile" class="page hidden"><div class="card"><div class="avatar" id="profileAvatar">O</div><h2 id="profileName">My Profile</h2><p id="profileUsername" class="muted"></p><p id="profileBio" class="muted"></p><div id="mySocialLinks" class="notice hidden"></div><button class="secondary" onclick="editProfile()">Edit Profile</button><div class="stats" id="myProfileStats">Loading profile stats...</div></div>
-<div class="card"><h3>❤️ People who liked my profile</h3><div id="profileLikesList">Open your profile to load likes.</div></div><div class="card"><h3>👀 People who visited my profile</h3><div id="profileVisitorsList">Open your profile to load visitors.</div></div></section>
-</main></div><nav class="mobile-nav"><button onclick="showPage('home')">⌂</button><button onclick="showPage('friends')">♧</button><button onclick="openComposer()">＋</button><button onclick="showPage('videos')">▷</button><button onclick="showPage('profile')">◉</button></nav></div>
+<section id="profile" class="page hidden"><div class="card"><div class="avatar" id="profileAvatar">O</div><h2 id="profileName">My Profile</h2><p id="profileUsername" class="muted"></p><p id="profileBio" class="muted"></p><div id="mySocialLinks" class="notice hidden"></div><button class="secondary" onclick="editProfile()">Edit Profile</button><div class="stats" id="myProfileStats"></div></div><div class="card"><h3>❤️ People who liked my profile</h3><div id="profileLikesList"></div></div><div class="card"><h3>👀 People who visited my profile</h3><div id="profileVisitorsList"></div></div><div class="card"><h3>My posts</h3><div id="myPosts"></div></div></section>
+</main></div><nav class="mobile-nav"><button onclick="showPage('home')">⌂</button><button onclick="showPage('friends')">♧</button><button onclick="openComposer()">＋</button><button onclick="showPage('videos')">▷</button><button onclick="showPage('notifications')">♡</button><button onclick="showPage('profile')">◉</button></nav></div>
+<input type="file" id="storyFile" accept="image/*,video/*" class="hidden" onchange="uploadStory()">
 <div id="composerModal" class="modal hidden"><div class="modal-content"><h3>Create a post</h3><textarea id="postText" placeholder="What's on your mind?"></textarea><input type="file" id="postFile" accept="image/*,video/*"><div class="modal-actions"><button class="secondary" onclick="closeComposer()">Cancel</button><button class="primary" id="publishButton" onclick="publishPost()">Publish</button></div></div></div>
-<div id="profileModal" class="modal hidden"><div class="modal-content"><h3>Edit profile</h3><input id="editName" placeholder="Full name"><input id="editBio" placeholder="About you"><label for="editWhatsApp" class="muted">WhatsApp number (include country code, e.g. 2348012345678)</label><input id="editWhatsApp" type="tel" inputmode="tel" placeholder="2348012345678"><label for="editInstagram" class="muted">Instagram username (without @)</label><input id="editInstagram" placeholder="yourusername"><div class="modal-actions"><button class="secondary" onclick="closeProfile()">Cancel</button><button class="primary" onclick="saveProfile()">Save</button></div></div></div>
+<div id="profileModal" class="modal hidden"><div class="modal-content"><h3>Edit profile</h3><input id="editName" placeholder="Full name"><input id="editBio" placeholder="About you"><label>WhatsApp number (include country code)</label><input id="editWhatsApp" type="tel" placeholder="2348012345678"><label>Instagram username (without @)</label><input id="editInstagram" placeholder="yourusername"><div class="modal-actions"><button class="secondary" onclick="closeProfile()">Cancel</button><button class="primary" onclick="saveProfile()">Save</button></div></div></div>
+<div id="likesModal" class="modal hidden"><div class="modal-content"><div style="display:flex;justify-content:space-between"><h3>People who liked this post</h3><button class="secondary" onclick="closeModal('likesModal')">✕</button></div><div id="likesList"></div></div></div>
+<div id="storyModal" class="modal hidden"><div class="modal-content"><div class="story-viewer" id="storyViewer"></div><div id="storyCaption" style="padding:10px"></div><div id="storyOwnerTools" class="hidden"><button class="secondary" onclick="showStoryViews()">See viewers</button><button class="danger" onclick="deleteCurrentStory()">Delete story</button></div><div id="storyViewList"></div><div class="modal-actions"><button class="secondary" onclick="closeModal('storyModal')">Close</button><button class="primary" onclick="nextStory()">Next</button></div></div></div>
 <footer>ORVEX SOCIAL · ORVEX TECHNOLOGIES</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -423,53 +51,69 @@ footer{
 const SUPABASE_URL='https://zwxbsfwfbjcnjkuwfjfw.supabase.co';
 const SUPABASE_KEY='sb_publishable_e0XBLpd_GGwSeCK9QXKXbg_cDe-w9le';
 const $=id=>document.getElementById(id);
-let supabaseClient=null,currentUser=null,currentProfile=null,orvexPeople=[],selectedPersonId=null,selectedChatUserId=null,selectedProfileLiked=false;
-function showMessage(text){const box=$('authMessage');box.textContent=text;box.classList.remove('hidden')}
-function hideMessage(){$('authMessage').classList.add('hidden')}
-function showSignup(){$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');hideMessage()}
-function showLogin(){$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');hideMessage()}
-function readyClient(){if(supabaseClient)return supabaseClient;if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Supabase library did not load. Check your internet connection, then refresh the page.');supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return supabaseClient}
-function setBusy(button,busy,label){if(!button)return;button.disabled=busy;button.textContent=busy?'Please wait...':label}
-async function signup(){const button=document.querySelector('#signupForm button.primary'),fullName=$('fullName').value.trim(),username=$('username').value.trim().toLowerCase(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!fullName||!username||!email||!password){showMessage('Please complete all fields.');return}if(!/^[a-z0-9_]{3,20}$/.test(username)){showMessage('Username must be 3–20 characters using letters, numbers or underscores.');return}if(password.length<8){showMessage('Password must have at least 8 characters.');return}setBusy(button,true,'Create Account');try{const {data,error}=await readyClient().auth.signUp({email,password,options:{data:{full_name:fullName,username}}});if(error)throw error;if(data.session){currentUser=data.user;await startApp()}else{showLogin();showMessage('Account created. Check your email to confirm your account, then log in.')}}catch(e){showMessage(e.message||'Could not create account. Please try again.')}finally{setBusy(button,false,'Create Account')}}
-async function login(){const button=document.querySelector('#loginForm button.primary'),email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){showMessage('Enter your email and password.');return}setBusy(button,true,'Log In');try{const {data,error}=await readyClient().auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await startApp()}catch(e){showMessage(e.message||'Login failed. Please try again.')}finally{setBusy(button,false,'Log In')}}
-async function logout(){try{if(supabaseClient)await supabaseClient.auth.signOut()}catch(e){console.error(e)}currentUser=null;currentProfile=null;$('app').classList.add('hidden');$('authSection').classList.remove('hidden');showLogin()}
-function updateProfileDisplay(){const name=currentProfile?.full_name||'ORVEX Member';$('profileName').textContent=name;$('profileUsername').textContent=currentProfile?.username?'@'+currentProfile.username:'';$('profileBio').textContent=currentProfile?.bio||'';$('smallAvatar').textContent=name[0].toUpperCase();$('profileAvatar').textContent=name[0].toUpperCase();renderSocialLinks(currentProfile,'mySocialLinks')}
-async function startApp(){$('authSection').classList.add('hidden');$('app').classList.remove('hidden');try{const {data,error}=await readyClient().from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(!data)throw new Error('Your profile record was not found. Check the profiles signup trigger in Supabase.');currentProfile=data;updateProfileDisplay();await loadFeed()}catch(e){$('app').classList.add('hidden');$('authSection').classList.remove('hidden');showMessage('Signed in, but the profile could not load: '+e.message)}}
-function showPage(page,button){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(page)?.classList.remove('hidden');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(page==='friends')loadFriends();if(page==='messages')loadConversations();if(page==='videos')loadVideos();if(page==='profile')loadMyProfileActivity()}
-function openComposer(){$('composerModal').classList.remove('hidden')}function closeComposer(){$('composerModal').classList.add('hidden')}function closeProfile(){$('profileModal').classList.add('hidden')}
-async function publishPost(){const content=$('postText').value.trim(),file=$('postFile').files[0],btn=$('publishButton');if(!content&&!file){alert('Write something or select a file.');return}setBusy(btn,true,'Publish');try{let mediaUrl=null,mediaType=null;if(file){if(file.size>50*1024*1024)throw new Error('File is too large. Maximum size is 50MB.');if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))throw new Error('Choose an image or video.');const path=currentUser.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await readyClient().storage.from('orvex-social-media').upload(path,file);if(error)throw error;mediaUrl=readyClient().storage.from('orvex-social-media').getPublicUrl(path).data.publicUrl;mediaType=file.type.startsWith('video/')?'video':'image'}const {error}=await readyClient().from('posts').insert({user_id:currentUser.id,content:content||null,media_url:mediaUrl,media_type:mediaType});if(error)throw error;$('postText').value='';$('postFile').value='';closeComposer();await loadFeed()}catch(e){alert('Could not publish: '+e.message)}finally{setBusy(btn,false,'Publish')}}
-async function loadFeed(){const feed=$('feed');if(!currentUser){feed.textContent='Log in to view posts.';return}feed.textContent='Loading posts...';try{const client=readyClient(),{data:posts,error}=await client.from('posts').select('*').order('created_at',{ascending:false}).limit(50);if(error)throw error;if(!posts?.length){feed.innerHTML='<div class="card muted">No posts yet. Be the first to share something!</div>';return}const ids=[...new Set(posts.map(p=>p.user_id))],postIds=posts.map(p=>p.id);const [pr,lr,cr]=await Promise.all([client.from('profiles').select('id,username,full_name').in('id',ids),client.from('likes').select('user_id,post_id').in('post_id',postIds),client.from('comments').select('*').in('post_id',postIds).order('created_at')]);const profileMap={};(pr.data||[]).forEach(p=>profileMap[p.id]=p);feed.replaceChildren();posts.forEach(post=>{const profile=profileMap[post.user_id]||{},name=profile.full_name||profile.username||'ORVEX Member',likes=(lr.data||[]).filter(l=>l.post_id===post.id),comments=(cr.data||[]).filter(c=>c.post_id===post.id),liked=likes.some(l=>l.user_id===currentUser.id);const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='post-head';const person=document.createElement('div');person.className='profile';const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=name[0].toUpperCase();const info=document.createElement('div'),bold=document.createElement('b'),small=document.createElement('small');bold.textContent=name;small.textContent='@'+(profile.username||'member')+' · '+new Date(post.created_at).toLocaleString();info.append(bold,document.createElement('br'),small);person.append(avatar,info);head.append(person);card.append(head);if(post.content){const t=document.createElement('div');t.className='post-text';t.textContent=post.content;card.append(t)}if(post.media_url){const media=document.createElement(post.media_type==='video'?'video':'img');if(media.tagName==='VIDEO')media.controls=true;else media.alt='Post image';media.className='post-media';media.src=post.media_url;card.append(media)}const stats=document.createElement('div');stats.className='stats';stats.textContent=likes.length+' likes · '+comments.length+' comments';card.append(stats);const actions=document.createElement('div');actions.className='post-actions';const like=document.createElement('button');like.className=liked?'liked':'';like.textContent=liked?'♥ Liked':'♡ Like';like.onclick=()=>toggleLike(post.id,liked);const commentBtn=document.createElement('button');commentBtn.textContent='💬 Comment';commentBtn.onclick=()=>card.querySelector('.comment-input').focus();const share=document.createElement('button');share.textContent='↗ Share';share.onclick=()=>sharePost(post);actions.append(like,commentBtn,share);card.append(actions);const area=document.createElement('div');comments.forEach(c=>{const item=document.createElement('div');item.className='comment';const author=document.createElement('strong');author.textContent=profileMap[c.user_id]?.full_name||profileMap[c.user_id]?.username||'ORVEX Member';author.style.color='#39d5e6';author.style.display='block';const body=document.createElement('div');body.textContent=c.content;item.append(author,body);area.append(item)});const form=document.createElement('div');form.className='comment-form';const input=document.createElement('input');input.className='comment-input';input.placeholder='Write a comment...';const send=document.createElement('button');send.className='primary';send.textContent='Send';send.onclick=()=>addComment(post.id,input);form.append(input,send);area.append(form);card.append(area);feed.append(card)})}catch(e){feed.textContent='Could not load posts: '+e.message}}
-async function toggleLike(postId,liked){const client=readyClient(),r=liked?await client.from('likes').delete().eq('post_id',postId).eq('user_id',currentUser.id):await client.from('likes').insert({post_id:postId,user_id:currentUser.id});if(r.error)alert(r.error.message);else loadFeed()}
-async function addComment(postId,input){const content=input.value.trim();if(!content)return;const {error}=await readyClient().from('comments').insert({post_id:postId,user_id:currentUser.id,content});if(error)alert(error.message);else loadFeed()}
+let supabaseClient=null,currentUser=null,currentProfile=null,orvexPeople=[],selectedPersonId=null,selectedChatUserId=null,selectedProfileLiked=false,activeStories=[],activeStoryIndex=0,currentStory=null;
+function client(){if(supabaseClient)return supabaseClient;if(!window.supabase?.createClient)throw Error('Supabase library did not load. Check your internet connection and refresh.');supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return supabaseClient}
+function msg(text){$('authMessage').textContent=text;$('authMessage').classList.remove('hidden')}function hideMsg(){$('authMessage').classList.add('hidden')}
+function showSignup(){$('loginForm').classList.add('hidden');$('signupForm').classList.remove('hidden');hideMsg()}function showLogin(){$('signupForm').classList.add('hidden');$('loginForm').classList.remove('hidden');hideMsg()}
+function busy(b,v,label){if(b){b.disabled=v;b.textContent=v?'Please wait...':label}}
+function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nameOf(p){return p?.full_name||p?.username||'ORVEX Member'}
+function avatarHTML(p){return p?.avatar_url?`<img src="${safe(p.avatar_url)}" alt="">`:safe(nameOf(p).charAt(0).toUpperCase())}
+async function signup(){const b=document.querySelector('#signupForm button.primary'),fullName=$('fullName').value.trim(),username=$('username').value.trim().toLowerCase(),email=$('signupEmail').value.trim(),password=$('signupPassword').value;if(!fullName||!username||!email||!password)return msg('Please complete all fields.');if(!/^[a-z0-9_]{3,20}$/.test(username))return msg('Username must be 3–20 characters using letters, numbers or underscores.');if(password.length<8)return msg('Password must have at least 8 characters.');busy(b,true,'Create Account');try{const {data,error}=await client().auth.signUp({email,password,options:{data:{full_name:fullName,username}}});if(error)throw error;if(data.session){currentUser=data.user;await startApp()}else{showLogin();msg('Account created. Check your email to confirm, then log in.')}}catch(e){msg(e.message||'Could not create account.')}finally{busy(b,false,'Create Account')}}
+async function login(){const b=document.querySelector('#loginForm button.primary'),email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password)return msg('Enter your email and password.');busy(b,true,'Log In');try{const {data,error}=await client().auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;await startApp()}catch(e){msg(e.message||'Login failed.')}finally{busy(b,false,'Log In')}}
+async function logout(){try{if(supabaseClient)await supabaseClient.auth.signOut()}catch(e){}currentUser=null;currentProfile=null;$('app').classList.add('hidden');$('authSection').classList.remove('hidden');showLogin()}
+function updateProfileDisplay(){const n=nameOf(currentProfile);$('profileName').textContent=n;$('profileUsername').textContent=currentProfile?.username?'@'+currentProfile.username:'';$('profileBio').textContent=currentProfile?.bio||'';$('smallAvatar').innerHTML=avatarHTML(currentProfile);$('profileAvatar').innerHTML=avatarHTML(currentProfile);renderSocialLinks(currentProfile,'mySocialLinks')}
+async function startApp(){$('authSection').classList.add('hidden');$('app').classList.remove('hidden');try{const {data,error}=await client().from('profiles').select('*').eq('id',currentUser.id).maybeSingle();if(error)throw error;if(!data)throw Error('Your profile record was not found. Check your profiles signup trigger.');currentProfile=data;updateProfileDisplay();await Promise.all([loadFeed(),loadStories(),loadNotificationCount()])}catch(e){$('app').classList.add('hidden');$('authSection').classList.remove('hidden');msg('Signed in, but profile could not load: '+e.message)}}
+function showPage(page,button){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(page)?.classList.remove('hidden');document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');if(page==='friends')loadFriends();if(page==='messages')loadConversations();if(page==='videos')loadVideos();if(page==='profile'){loadMyProfileActivity();loadMyPosts()}if(page==='notifications')loadNotifications()}
+function refreshApp(){loadFeed();loadStories();loadNotificationCount()}
+function openComposer(){$('composerModal').classList.remove('hidden')}function closeComposer(){$('composerModal').classList.add('hidden')}function closeProfile(){$('profileModal').classList.add('hidden')}function closeModal(id){$(id).classList.add('hidden')}
+async function publishPost(){const content=$('postText').value.trim(),file=$('postFile').files[0],b=$('publishButton');if(!content&&!file)return alert('Write something or select a file.');busy(b,true,'Publish');try{let mediaUrl=null,mediaType=null;if(file){if(file.size>50*1024*1024)throw Error('File is too large. Maximum size is 50MB.');if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))throw Error('Choose an image or video.');const path=currentUser.id+'/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error}=await client().storage.from('orvex-social-media').upload(path,file);if(error)throw error;mediaUrl=client().storage.from('orvex-social-media').getPublicUrl(path).data.publicUrl;mediaType=file.type.startsWith('video/')?'video':'image'}const {error}=await client().from('posts').insert({user_id:currentUser.id,content:content||null,media_url:mediaUrl,media_type:mediaType});if(error)throw error;$('postText').value='';$('postFile').value='';closeComposer();await loadFeed()}catch(e){alert('Could not publish: '+e.message)}finally{busy(b,false,'Publish')}}
+async function loadFeed(){const box=$('feed');if(!currentUser)return;box.textContent='Loading posts...';try{const c=client(),{data:posts,error}=await c.from('posts').select('*').order('created_at',{ascending:false}).limit(50);if(error)throw error;if(!posts?.length){box.innerHTML='<div class="card muted">No posts yet. Be the first to share something!</div>';return}const pids=posts.map(p=>p.id),uids=[...new Set(posts.map(p=>p.user_id))];const [likes,comments]=await Promise.all([c.from('likes').select('user_id,post_id').in('post_id',pids),c.from('comments').select('*').in('post_id',pids).order('created_at')]);if(likes.error)throw likes.error;if(comments.error)throw comments.error;const allUserIds=[...new Set([...uids,...(likes.data||[]).map(x=>x.user_id),...(comments.data||[]).map(x=>x.user_id)])];const {data:profiles,error:pe}=await c.from('profiles').select('id,username,full_name,avatar_url').in('id',allUserIds);if(pe)throw pe;const pm={};(profiles||[]).forEach(p=>pm[p.id]=p);box.replaceChildren();posts.forEach(post=>box.append(makePostCard(post,pm,likes.data||[],comments.data||[])))}catch(e){box.textContent='Could not load posts: '+e.message}}
+function makePostCard(post,pm,allLikes,allComments){const p=pm[post.user_id]||{},name=nameOf(p),likes=allLikes.filter(x=>x.post_id===post.id),comments=allComments.filter(x=>x.post_id===post.id),liked=likes.some(x=>x.user_id===currentUser.id);const card=document.createElement('article');card.className='card';const head=document.createElement('div');head.className='post-head';const person=document.createElement('div');person.className='profile';const av=document.createElement('div');av.className='avatar';av.innerHTML=avatarHTML(p);const details=document.createElement('div'),nm=document.createElement('button'),sm=document.createElement('small');nm.className='click-name';nm.textContent=name;nm.onclick=()=>viewPersonProfile(post.user_id);sm.textContent=(p.username?'@'+p.username+' · ':'')+new Date(post.created_at).toLocaleString();details.append(nm,document.createElement('br'),sm);person.append(av,details);head.append(person);if(post.user_id===currentUser.id){const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deletePost(post.id);head.append(del)}card.append(head);if(post.content){const t=document.createElement('div');t.className='post-text';t.textContent=post.content;card.append(t)}if(post.media_url){const media=document.createElement(post.media_type==='video'?'video':'img');if(media.tagName==='VIDEO')media.controls=true;else media.alt='Post image';media.className='post-media';media.src=post.media_url;card.append(media)}const stats=document.createElement('div');stats.className='stats';const likeCount=document.createElement('button');likeCount.textContent=likes.length+' likes';likeCount.onclick=()=>showLikes(post.id,likes,pm);const commentCount=document.createElement('span');commentCount.textContent=' · '+comments.length+' comments';stats.append(likeCount,commentCount);card.append(stats);const actions=document.createElement('div');actions.className='post-actions';const like=document.createElement('button');like.className=liked?'liked':'';like.textContent=liked?'♥ Liked':'♡ Like';like.onclick=()=>toggleLike(post.id,liked);const cb=document.createElement('button');cb.textContent='💬 Comment';cb.onclick=()=>card.querySelector('.comment-input').focus();const share=document.createElement('button');share.textContent='↗ Share';share.onclick=()=>sharePost(post);actions.append(like,cb,share);card.append(actions);const area=document.createElement('div');comments.forEach(cm=>{const item=document.createElement('div');item.className='comment';const author=document.createElement('button');author.className='click-name';author.textContent=nameOf(pm[cm.user_id]);author.onclick=()=>viewPersonProfile(cm.user_id);const body=document.createElement('div');body.textContent=cm.content;item.append(author,body);if(cm.user_id===currentUser.id||post.user_id===currentUser.id){const d=document.createElement('button');d.className='danger';d.textContent='Delete comment';d.onclick=()=>deleteComment(cm.id);item.append(d)}area.append(item)});const form=document.createElement('div');form.className='comment-form';const input=document.createElement('input');input.className='comment-input';input.placeholder='Write a comment...';input.addEventListener('keydown',e=>{if(e.key==='Enter')addComment(post.id,input)});const send=document.createElement('button');send.className='primary';send.textContent='Send';send.onclick=()=>addComment(post.id,input);form.append(input,send);area.append(form);card.append(area);return card}
+async function showLikes(postId,likes,pm){const box=$('likesList');box.textContent='Loading...';$('likesModal').classList.remove('hidden');try{const ids=[...new Set(likes.map(x=>x.user_id))];if(!ids.length){box.textContent='No likes yet.';return}const {data,error}=await client().from('profiles').select('id,full_name,username').in('id',ids);if(error)throw error;box.innerHTML=(data||[]).map(p=>`<div class="people-row"><span><b>${safe(nameOf(p))}</b><br><small>${safe(p.username?'@'+p.username:'')}</small></span><button class="secondary" onclick="closeModal('likesModal');viewPersonProfile('${p.id}')">View profile</button></div>`).join('')}catch(e){box.textContent='Could not load likers: '+e.message}}
+async function toggleLike(id,liked){const r=liked?await client().from('likes').delete().eq('post_id',id).eq('user_id',currentUser.id):await client().from('likes').insert({post_id:id,user_id:currentUser.id});if(r.error)alert(r.error.message);else await loadFeed()}
+async function addComment(id,input){const content=input.value.trim();if(!content)return;const {error}=await client().from('comments').insert({post_id:id,user_id:currentUser.id,content});if(error)alert(error.message);else await loadFeed()}
+async function deleteComment(id){if(!confirm('Delete this comment?'))return;const {error}=await client().from('comments').delete().eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);else loadFeed()}
+async function deletePost(id){if(!confirm('Delete this post?'))return;const {error}=await client().from('posts').delete().eq('id',id).eq('user_id',currentUser.id);if(error)alert(error.message);else{await loadFeed();loadMyPosts()}}
 async function sharePost(post){const text=post.content||'Check out this post on ORVEX SOCIAL!',url=location.href;if(navigator.share){try{await navigator.share({title:'ORVEX SOCIAL',text,url})}catch(e){}}else{try{await navigator.clipboard.writeText(text+' '+url);alert('Post text and link copied.')}catch(e){alert(url)}}}
+function chooseStory(){$('storyFile').click()}
+async function uploadStory(){const file=$('storyFile').files[0];if(!file)return;try{if(file.size>50*1024*1024)throw Error('Maximum story size is 50MB.');if(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))throw Error('Choose an image or video.');const path=currentUser.id+'/stories/'+Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const {error:up}=await client().storage.from('orvex-social-media').upload(path,file);if(up)throw up;const url=client().storage.from('orvex-social-media').getPublicUrl(path).data.publicUrl;const {error}=await client().from('stories').insert({user_id:currentUser.id,media_url:url,media_type:file.type.startsWith('video/')?'video':'image'});if(error)throw error;alert('Your story is live for 24 hours.');await loadStories()}catch(e){alert('Could not upload story: '+e.message)}finally{$('storyFile').value=''}}
+async function loadStories(){const box=$('storiesList');if(!box||!currentUser)return;box.innerHTML='<button class="story add" onclick="chooseStory()"><div class="avatar">+</div>Add Story</button>';try{const {data:stories,error}=await client().from('stories').select('*').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:true});if(error)throw error;if(!stories?.length)return;const ids=[...new Set(stories.map(s=>s.user_id))],{data:profiles}=await client().from('profiles').select('id,username,full_name,avatar_url').in('id',ids),map={};(profiles||[]).forEach(p=>map[p.id]=p);const byUser=new Map();stories.forEach(s=>{if(!byUser.has(s.user_id))byUser.set(s.user_id,[]);byUser.get(s.user_id).push(s)});byUser.forEach((items,id)=>{const p=map[id]||{},b=document.createElement('button');b.className='story';const a=document.createElement('div');a.className='avatar';a.innerHTML=avatarHTML(p);const label=document.createElement('span');label.textContent=p.username||nameOf(p);b.append(a,label);b.onclick=()=>openStory(items[0].id,stories,map);box.append(b)})}catch(e){console.warn('Stories unavailable:',e.message)}}
+async function openStory(id,stories,map){activeStories=stories||[];activeStoryIndex=activeStories.findIndex(s=>s.id===id);if(activeStoryIndex<0)return;await renderCurrentStory(map||{});$('storyModal').classList.remove('hidden')}
+async function renderCurrentStory(map){const s=activeStories[activeStoryIndex];if(!s)return closeModal('storyModal');currentStory=s;const {data:p}=await client().from('profiles').select('id,full_name,username').eq('id',s.user_id).maybeSingle();const viewer=$('storyViewer');viewer.innerHTML='';const top=document.createElement('div');top.className='story-top';const label=document.createElement('b');label.textContent=nameOf(p)+' · '+new Date(s.created_at).toLocaleString();const close=document.createElement('button');close.textContent='✕';close.onclick=()=>closeModal('storyModal');top.append(label,close);viewer.append(top);const media=document.createElement(s.media_type==='video'?'video':'img');media.src=s.media_url;if(media.tagName==='VIDEO')media.controls=true;viewer.append(media);$('storyCaption').textContent=s.caption||'';$('storyOwnerTools').classList.toggle('hidden',s.user_id!==currentUser.id);$('storyViewList').textContent='';if(s.user_id!==currentUser.id){const {error}=await client().from('story_views').upsert({story_id:s.id,viewer_id:currentUser.id},{onConflict:'story_id,viewer_id'});if(error)console.warn('Story view not recorded:',error.message)}}
+async function nextStory(){activeStoryIndex++;if(activeStoryIndex>=activeStories.length){closeModal('storyModal');return}await renderCurrentStory({})}
+async function showStoryViews(){if(!currentStory)return;const box=$('storyViewList');box.textContent='Loading viewers...';const {data,error}=await client().from('story_views').select('viewer_id,created_at').eq('story_id',currentStory.id).order('created_at',{ascending:false});if(error){box.textContent=error.message;return}const ids=[...new Set((data||[]).map(x=>x.viewer_id))];if(!ids.length){box.textContent='No views yet.';return}const {data:ps}=await client().from('profiles').select('id,full_name,username').in('id',ids);box.innerHTML=(ps||[]).map(p=>`<div class="people-row">${safe(nameOf(p))} <small>${safe(p.username?'@'+p.username:'')}</small></div>`).join('')}
+async function deleteCurrentStory(){if(!currentStory||!confirm('Delete this story?'))return;const {error}=await client().from('stories').delete().eq('id',currentStory.id).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal('storyModal');await loadStories()}
 function editProfile(){$('editName').value=currentProfile?.full_name||'';$('editBio').value=currentProfile?.bio||'';$('editWhatsApp').value=currentProfile?.whatsapp_number||'';$('editInstagram').value=currentProfile?.instagram_username||'';$('profileModal').classList.remove('hidden')}
-function cleanWhatsApp(value){return String(value||'').replace(/[^0-9]/g,'')}
-function renderSocialLinks(profile,targetId){const box=$(targetId);if(!box)return;const phone=cleanWhatsApp(profile?.whatsapp_number),insta=String(profile?.instagram_username||'').trim().replace(/^@/,'').replace(/[^a-zA-Z0-9._]/g,'');const links=[];if(phone)links.push('<a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://wa.me/'+phone+'">WhatsApp</a>');if(insta)links.push('<a style="color:var(--cyan)" target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(insta)+'/">Instagram</a>');box.innerHTML=links.length?'Connect: '+links.join(' · '):'No social links added.';box.classList.remove('hidden')}
-async function saveProfile(){const phone=cleanWhatsApp($('editWhatsApp').value),instagram=$('editInstagram').value.trim().replace(/^@/,'').replace(/[^a-zA-Z0-9._]/g,'');if(phone&&phone.length<8){alert('Please enter a valid WhatsApp number with country code.');return}const {data,error}=await readyClient().from('profiles').update({full_name:$('editName').value.trim(),bio:$('editBio').value.trim(),whatsapp_number:phone||null,instagram_username:instagram||null}).eq('id',currentUser.id).select().single();if(error){alert('Could not save profile: '+error.message);return}currentProfile=data;updateProfileDisplay();closeProfile()}
-function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function loadFriends(){if(!currentUser)return;const a=$('peopleList'),b=$('followersList'),c=$('followingList');a.textContent='Loading people...';b.textContent='Loading followers...';c.textContent='Loading following...';try{const client=readyClient(),{data:people,error}=await client.from('profiles').select('id,username,full_name,avatar_url').neq('id',currentUser.id).order('full_name');if(error)throw error;orvexPeople=people||[];await displayPeople(orvexPeople);const [fr,fg]=await Promise.all([client.from('follows').select('follower_id').eq('following_id',currentUser.id),client.from('follows').select('following_id').eq('follower_id',currentUser.id)]);await displayConnections(fr.data||[],'follower_id',b);await displayConnections(fg.data||[],'following_id',c)}catch(e){a.textContent='Could not load people: '+e.message}}
-async function displayPeople(people){const box=$('peopleList');if(!people.length){box.innerHTML='<p class="muted">No other users found yet.</p>';return}const {data:following}=await readyClient().from('follows').select('following_id').eq('follower_id',currentUser.id);const ids=(following||[]).map(x=>x.following_id);box.innerHTML=people.map(p=>`<div class="card"><strong>${escapeHTML(p.full_name||p.username||'ORVEX User')}</strong><p class="muted">${escapeHTML(p.username?'@'+p.username:'')}</p><button class="secondary" onclick="toggleFollow('${p.id}')">${ids.includes(p.id)?'Following':'Follow'}</button> <button class="secondary" onclick="viewPersonProfile('${p.id}')">View Profile</button></div>`).join('')}
-async function displayConnections(rows,field,box){if(!rows.length){box.innerHTML='<p class="muted">No connections yet.</p>';return}const ids=rows.map(r=>r[field]),{data,error}=await readyClient().from('profiles').select('id,username,full_name').in('id',ids);if(error||!data?.length){box.innerHTML='<p class="muted">Could not load connections.</p>';return}box.innerHTML=data.map(p=>`<div class="card"><strong>${escapeHTML(p.full_name||p.username||'ORVEX User')}</strong><p class="muted">${escapeHTML(p.username?'@'+p.username:'')}</p><button class="secondary" onclick="viewPersonProfile('${p.id}')">View Profile</button></div>`).join('')}
-async function toggleFollow(id){const client=readyClient(),{data:existing}=await client.from('follows').select('follower_id').eq('follower_id',currentUser.id).eq('following_id',id).maybeSingle();const r=existing?await client.from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',id):await client.from('follows').insert({follower_id:currentUser.id,following_id:id});if(r.error)alert(r.error.message);else loadFriends()}
+function cleanPhone(v){return String(v||'').replace(/[^0-9]/g,'')}
+function renderSocialLinks(p,id){const box=$(id);if(!box)return;const phone=cleanPhone(p?.whatsapp_number),insta=String(p?.instagram_username||'').trim().replace(/^@/,'').replace(/[^a-zA-Z0-9._]/g,'');const links=[];if(phone)links.push('<a target="_blank" rel="noopener" href="https://wa.me/'+phone+'">WhatsApp</a>');if(insta)links.push('<a target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(insta)+'/">Instagram</a>');box.innerHTML=links.length?'Connect: '+links.join(' · '):'No social links added.';box.classList.remove('hidden')}
+async function saveProfile(){const phone=cleanPhone($('editWhatsApp').value),instagram=$('editInstagram').value.trim().replace(/^@/,'').replace(/[^a-zA-Z0-9._]/g,'');if(phone&&phone.length<8)return alert('Enter a valid WhatsApp number with country code.');const {data,error}=await client().from('profiles').update({full_name:$('editName').value.trim(),bio:$('editBio').value.trim(),whatsapp_number:phone||null,instagram_username:instagram||null}).eq('id',currentUser.id).select().single();if(error)return alert('Could not save profile: '+error.message);currentProfile=data;updateProfileDisplay();closeProfile()}
+async function loadFriends(){if(!currentUser)return;const a=$('peopleList'),b=$('followersList'),c=$('followingList');a.textContent='Loading people...';try{const {data:people,error}=await client().from('profiles').select('id,username,full_name,avatar_url').neq('id',currentUser.id).order('full_name');if(error)throw error;orvexPeople=people||[];await displayPeople(orvexPeople);const [fr,fg]=await Promise.all([client().from('follows').select('follower_id').eq('following_id',currentUser.id),client().from('follows').select('following_id').eq('follower_id',currentUser.id)]);await displayConnections(fr.data||[],'follower_id',b);await displayConnections(fg.data||[],'following_id',c)}catch(e){a.textContent='Could not load people: '+e.message}}
+async function displayPeople(people){const box=$('peopleList');if(!people.length){box.innerHTML='<p class="muted">No other users found yet.</p>';return}const {data:f}=await client().from('follows').select('following_id').eq('follower_id',currentUser.id);const ids=(f||[]).map(x=>x.following_id);box.innerHTML=people.map(p=>`<div class="people-row"><span><b>${safe(nameOf(p))}</b><br><small>${safe(p.username?'@'+p.username:'')}</small></span><span><button class="secondary" onclick="toggleFollow('${p.id}')">${ids.includes(p.id)?'Following':'Follow'}</button> <button class="secondary" onclick="viewPersonProfile('${p.id}')">Profile</button></span></div>`).join('')}
+async function displayConnections(rows,field,box){if(!rows.length){box.innerHTML='<p class="muted">No connections yet.</p>';return}const ids=rows.map(r=>r[field]),{data,error}=await client().from('profiles').select('id,username,full_name').in('id',ids);if(error||!data?.length){box.textContent='Could not load connections.';return}box.innerHTML=data.map(p=>`<div class="people-row"><b>${safe(nameOf(p))}</b><button class="secondary" onclick="viewPersonProfile('${p.id}')">View Profile</button></div>`).join('')}
+async function toggleFollow(id){const {data:existing,error:check}=await client().from('follows').select('follower_id').eq('follower_id',currentUser.id).eq('following_id',id).maybeSingle();if(check)return alert(check.message);const r=existing?await client().from('follows').delete().eq('follower_id',currentUser.id).eq('following_id',id):await client().from('follows').insert({follower_id:currentUser.id,following_id:id});if(r.error)alert(r.error.message);else loadFriends()}
 function searchPeople(){const q=$('friendSearch').value.toLowerCase().trim();displayPeople(orvexPeople.filter(p=>(p.full_name||'').toLowerCase().includes(q)||(p.username||'').toLowerCase().includes(q)))}
-async function viewPersonProfile(id){selectedPersonId=id;$('personProfileCard').classList.remove('hidden');$('personName').textContent='Loading profile...';$('personLikeCount').textContent='';$('profileLikeButton').disabled=true;$('personProfileCard').scrollIntoView({behavior:'smooth'});try{const {data:p,error}=await readyClient().from('profiles').select('id,full_name,username,bio,whatsapp_number,instagram_username').eq('id',id).single();if(error||!p)throw error||new Error('Profile not found');const [a,b]=await Promise.all([readyClient().from('follows').select('*',{count:'exact',head:true}).eq('following_id',id),readyClient().from('follows').select('*',{count:'exact',head:true}).eq('follower_id',id)]);const name=p.full_name||p.username||'ORVEX User';$('personName').textContent=name;$('personUsername').textContent=p.username?'@'+p.username:'';$('personBio').textContent=p.bio||'No bio added yet.';renderSocialLinks(p,'personSocialLinks');$('personAvatar').textContent=name[0].toUpperCase();$('personStats').textContent=(a.count??0)+' Followers · '+(b.count??0)+' Following';await recordProfileVisit(id);await refreshPersonLikeState(id)}catch(e){$('personName').textContent='Could not load profile: '+e.message}}
-async function recordProfileVisit(id){if(!currentUser||id===currentUser.id)return;const {error}=await readyClient().from('profile_views').insert({profile_id:id,viewer_id:currentUser.id});if(error)console.warn('Profile visit not recorded:',error.message)}
-async function refreshPersonLikeState(id){const client=readyClient();const [countRes,likeRes]=await Promise.all([client.from('profile_likes').select('*',{count:'exact',head:true}).eq('profile_id',id),client.from('profile_likes').select('profile_id').eq('profile_id',id).eq('user_id',currentUser.id).maybeSingle()]);if(countRes.error)throw countRes.error;if(likeRes.error)throw likeRes.error;selectedProfileLiked=!!likeRes.data;$('personLikeCount').textContent=(countRes.count??0)+' profile likes';$('profileLikeButton').textContent=selectedProfileLiked?'♥ Liked Profile':'♡ Like Profile';$('profileLikeButton').disabled=false}
-async function toggleProfileLike(){if(!selectedPersonId||!currentUser)return;const id=selectedPersonId,button=$('profileLikeButton');button.disabled=true;try{const result=selectedProfileLiked?await readyClient().from('profile_likes').delete().eq('profile_id',id).eq('user_id',currentUser.id):await readyClient().from('profile_likes').insert({profile_id:id,user_id:currentUser.id});if(result.error)throw result.error;await refreshPersonLikeState(id)}catch(e){alert('Could not update profile like: '+e.message);button.disabled=false}}
+async function viewPersonProfile(id){selectedPersonId=id;$('personProfileCard').classList.remove('hidden');$('personName').textContent='Loading profile...';$('personLikeCount').textContent='';$('profileLikeButton').disabled=true;$('personProfileCard').scrollIntoView({behavior:'smooth'});try{const {data:p,error}=await client().from('profiles').select('id,full_name,username,bio,whatsapp_number,instagram_username,avatar_url').eq('id',id).single();if(error)throw error;const [a,b]=await Promise.all([client().from('follows').select('*',{count:'exact',head:true}).eq('following_id',id),client().from('follows').select('*',{count:'exact',head:true}).eq('follower_id',id)]);$('personName').textContent=nameOf(p);$('personUsername').textContent=p.username?'@'+p.username:'';$('personBio').textContent=p.bio||'No bio added yet.';$('personAvatar').innerHTML=avatarHTML(p);$('personStats').textContent=(a.count??0)+' Followers · '+(b.count??0)+' Following';renderSocialLinks(p,'personSocialLinks');await recordProfileVisit(id);await refreshPersonLikeState(id)}catch(e){$('personName').textContent='Could not load profile: '+e.message}}
+async function recordProfileVisit(id){if(!currentUser||id===currentUser.id)return;const {error}=await client().from('profile_views').insert({profile_id:id,viewer_id:currentUser.id});if(error)console.warn(error.message)}
+async function refreshPersonLikeState(id){const [a,b]=await Promise.all([client().from('profile_likes').select('*',{count:'exact',head:true}).eq('profile_id',id),client().from('profile_likes').select('profile_id').eq('profile_id',id).eq('user_id',currentUser.id).maybeSingle()]);if(a.error)throw a.error;if(b.error)throw b.error;selectedProfileLiked=!!b.data;$('personLikeCount').textContent=(a.count??0)+' profile likes';$('profileLikeButton').textContent=selectedProfileLiked?'♥ Liked Profile':'♡ Like Profile';$('profileLikeButton').disabled=false}
+async function toggleProfileLike(){if(!selectedPersonId)return;const b=$('profileLikeButton');b.disabled=true;try{const r=selectedProfileLiked?await client().from('profile_likes').delete().eq('profile_id',selectedPersonId).eq('user_id',currentUser.id):await client().from('profile_likes').insert({profile_id:selectedPersonId,user_id:currentUser.id});if(r.error)throw r.error;await refreshPersonLikeState(selectedPersonId)}catch(e){alert(e.message);b.disabled=false}}
 function closePersonProfile(){$('personProfileCard').classList.add('hidden');selectedPersonId=null;selectedProfileLiked=false}
-async function loadMyProfileActivity(){if(!currentUser)return;$('profileLikesList').textContent='Loading...';$('profileVisitorsList').textContent='Loading...';$('myProfileStats').textContent='Loading profile stats...';try{const client=readyClient(),[likes,views]=await Promise.all([client.from('profile_likes').select('user_id,created_at').eq('profile_id',currentUser.id).order('created_at',{ascending:false}).limit(100),client.from('profile_views').select('viewer_id,created_at').eq('profile_id',currentUser.id).order('created_at',{ascending:false}).limit(200)]);if(likes.error)throw likes.error;if(views.error)throw views.error;const uniqueViews=[];const seen=new Set();(views.data||[]).forEach(v=>{if(!seen.has(v.viewer_id)){seen.add(v.viewer_id);uniqueViews.push(v)}});const likeIds=[...new Set((likes.data||[]).map(x=>x.user_id))],viewIds=uniqueViews.map(x=>x.viewer_id),allIds=[...new Set([...likeIds,...viewIds])];let profiles=[];if(allIds.length){const r=await client.from('profiles').select('id,full_name,username').in('id',allIds);if(r.error)throw r.error;profiles=r.data||[]}const map={};profiles.forEach(p=>map[p.id]=p);$('myProfileStats').textContent=(likes.data||[]).length+' profile likes · '+uniqueViews.length+' visitors';renderActivityList('profileLikesList',likeIds,map,'No one has liked your profile yet.');renderActivityList('profileVisitorsList',viewIds,map,'No profile visitors yet.')}catch(e){$('profileLikesList').textContent='Could not load: '+e.message;$('profileVisitorsList').textContent='Could not load: '+e.message;$('myProfileStats').textContent='Profile activity unavailable.'}}
-function renderActivityList(target,ids,map,empty){const box=$(target);if(!ids.length){box.innerHTML='<p class="muted">'+empty+'</p>';return}box.innerHTML=ids.map(id=>{const p=map[id]||{},name=p.full_name||p.username||'ORVEX User';return `<div class="people-row"><span><strong>${escapeHTML(name)}</strong><br><small>${escapeHTML(p.username?'@'+p.username:'')}</small></span><button class="secondary" onclick="showPage('friends');viewPersonProfile('${id}')">View Profile</button></div>`}).join('')}
+async function loadMyProfileActivity(){if(!currentUser)return;try{const [likes,views]=await Promise.all([client().from('profile_likes').select('user_id,created_at').eq('profile_id',currentUser.id).order('created_at',{ascending:false}).limit(100),client().from('profile_views').select('viewer_id,created_at').eq('profile_id',currentUser.id).order('created_at',{ascending:false}).limit(200)]);if(likes.error)throw likes.error;if(views.error)throw views.error;const unique=[],seen=new Set();(views.data||[]).forEach(v=>{if(!seen.has(v.viewer_id)){seen.add(v.viewer_id);unique.push(v)}});const ids=[...new Set([...(likes.data||[]).map(x=>x.user_id),...unique.map(x=>x.viewer_id)])];let ps=[];if(ids.length){const r=await client().from('profiles').select('id,full_name,username').in('id',ids);if(r.error)throw r.error;ps=r.data||[]}const map={};ps.forEach(p=>map[p.id]=p);$('myProfileStats').textContent=(likes.data||[]).length+' profile likes · '+unique.length+' visitors';renderActivityList('profileLikesList',(likes.data||[]).map(x=>x.user_id),map,'No one has liked your profile yet.');renderActivityList('profileVisitorsList',unique.map(x=>x.viewer_id),map,'No profile visitors yet.')}catch(e){$('profileLikesList').textContent='Could not load: '+e.message;$('profileVisitorsList').textContent='Could not load: '+e.message}}
+function renderActivityList(target,ids,map,empty){const box=$(target);if(!ids.length){box.innerHTML='<p class="muted">'+empty+'</p>';return}box.innerHTML=ids.map(id=>`<div class="people-row"><b>${safe(nameOf(map[id]))}</b><button class="secondary" onclick="showPage('friends');viewPersonProfile('${id}')">View Profile</button></div>`).join('')}
+async function loadMyPosts(){const box=$('myPosts');box.textContent='Loading...';const {data,error}=await client().from('posts').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50);if(error){box.textContent=error.message;return}box.textContent=(data||[]).length+' posts published.';if(data?.length)data.forEach(p=>{const d=document.createElement('div');d.className='people-row';d.textContent=(p.content||'Media post').slice(0,80);const b=document.createElement('button');b.className='danger';b.textContent='Delete';b.onclick=()=>deletePost(p.id);d.append(b);box.append(d)})}
 function messagePerson(){if(selectedPersonId)openChat(selectedPersonId)}
-async function loadConversations(){const box=$('conversationList');box.textContent='Loading conversations...';try{const {data:{user}}=await readyClient().auth.getUser();if(!user)return;const {data:msgs,error}=await readyClient().from('direct_messages').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order('created_at',{ascending:false});if(error)throw error;const latest=new Map();(msgs||[]).forEach(m=>{const other=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!latest.has(other))latest.set(other,m)});const ids=[...latest.keys()];if(!ids.length){box.innerHTML='<p class="muted">No conversations yet. Visit a person’s profile to start chatting.</p>';return}const {data:profiles,error:pe}=await readyClient().from('profiles').select('id,username,full_name').in('id',ids);if(pe)throw pe;box.innerHTML=(profiles||[]).map(p=>{const m=latest.get(p.id);return `<div class="card"><strong>${escapeHTML(p.full_name||p.username||'ORVEX User')}</strong><p class="muted">${escapeHTML((m.content||'').slice(0,60))}</p><button class="primary" onclick="openChat('${p.id}')">Open Chat</button></div>`}).join('')}catch(e){box.textContent='Could not load messages: '+e.message}}
-async function openChat(id){selectedChatUserId=id;$('conversationCard').classList.add('hidden');$('chatWindow').classList.remove('hidden');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$('messages').classList.remove('hidden');const {data:p}=await readyClient().from('profiles').select('full_name,username').eq('id',id).single();$('chatPersonName').textContent=p?.full_name||p?.username||'ORVEX User';await loadChatMessages()}
-async function loadChatMessages(){const {data:{user}}=await readyClient().auth.getUser();if(!user||!selectedChatUserId)return;const {data:msgs,error}=await readyClient().from('direct_messages').select('*').or(`and(sender_id.eq.${user.id},receiver_id.eq.${selectedChatUserId}),and(sender_id.eq.${selectedChatUserId},receiver_id.eq.${user.id})`).order('created_at',{ascending:true});const box=$('chatMessages');if(error){box.textContent='Could not load messages: '+error.message;return}if(!msgs?.length){box.innerHTML='<p class="muted">Start your conversation!</p>';return}box.innerHTML=msgs.map(m=>`<div style="text-align:${m.sender_id===user.id?'right':'left'};margin:10px 0"><span style="display:inline-block;padding:10px 14px;border-radius:12px;max-width:85%;background:${m.sender_id===user.id?'#8b5cf6':'#29243a'};color:white;overflow-wrap:anywhere">${escapeHTML(m.content)}</span><div class="muted" style="font-size:11px">${new Date(m.created_at).toLocaleString()}</div></div>`).join('');box.scrollTop=box.scrollHeight}
-async function sendMessage(){const input=$('messageInput'),content=input.value.trim();if(!content||!selectedChatUserId)return;const {data:{user}}=await readyClient().auth.getUser();const {error}=await readyClient().from('direct_messages').insert({sender_id:user.id,receiver_id:selectedChatUserId,content});if(error){alert('Message could not be sent: '+error.message);return}input.value='';await loadChatMessages();await loadConversations()}
+async function loadConversations(){const box=$('conversationList');box.textContent='Loading conversations...';try{const {data:{user}}=await client().auth.getUser();const {data:msgs,error}=await client().from('direct_messages').select('*').or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`).order('created_at',{ascending:false});if(error)throw error;const latest=new Map();(msgs||[]).forEach(m=>{const other=m.sender_id===user.id?m.receiver_id:m.sender_id;if(!latest.has(other))latest.set(other,m)});const ids=[...latest.keys()];if(!ids.length){box.textContent='No conversations yet. Visit a profile to start chatting.';return}const {data:ps,error:pe}=await client().from('profiles').select('id,username,full_name').in('id',ids);if(pe)throw pe;box.innerHTML=(ps||[]).map(p=>{const m=latest.get(p.id);return `<div class="people-row"><span><b>${safe(nameOf(p))}</b><br><small>${safe((m.content||'').slice(0,60))}</small></span><button class="primary" onclick="openChat('${p.id}')">Open Chat</button></div>`}).join('')}catch(e){box.textContent='Could not load messages: '+e.message}}
+async function openChat(id){selectedChatUserId=id;$('conversationCard').classList.add('hidden');$('chatWindow').classList.remove('hidden');document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$('messages').classList.remove('hidden');const {data:p}=await client().from('profiles').select('full_name,username').eq('id',id).single();$('chatPersonName').textContent=nameOf(p);await loadChatMessages()}
+async function loadChatMessages(){const {data:{user}}=await client().auth.getUser();if(!user||!selectedChatUserId)return;const {data,error}=await client().from('direct_messages').select('*').or(`and(sender_id.eq.${user.id},receiver_id.eq.${selectedChatUserId}),and(sender_id.eq.${selectedChatUserId},receiver_id.eq.${user.id})`).order('created_at',{ascending:true});const box=$('chatMessages');if(error){box.textContent=error.message;return}box.innerHTML=(data||[]).map(m=>`<div style="text-align:${m.sender_id===user.id?'right':'left'};margin:10px 0"><span style="display:inline-block;padding:10px 14px;border-radius:12px;max-width:85%;background:${m.sender_id===user.id?'#0095f6':'#eee'};color:${m.sender_id===user.id?'white':'#222'};overflow-wrap:anywhere">${safe(m.content)}</span><div class="muted" style="font-size:11px">${new Date(m.created_at).toLocaleString()}</div></div>`).join('')||'<p class="muted">Start your conversation!</p>';box.scrollTop=box.scrollHeight}
+async function sendMessage(){const input=$('messageInput'),content=input.value.trim();if(!content||!selectedChatUserId)return;const {data:{user}}=await client().auth.getUser();const {error}=await client().from('direct_messages').insert({sender_id:user.id,receiver_id:selectedChatUserId,content});if(error)return alert(error.message);input.value='';await loadChatMessages();await loadConversations()}
 function closeChat(){selectedChatUserId=null;$('chatWindow').classList.add('hidden');$('conversationCard').classList.remove('hidden');loadConversations()}
-async function loadVideos(){const box=$('videoFeed');if(!box)return;const {data,error}=await readyClient().from('posts').select('*').eq('media_type','video').order('created_at',{ascending:false}).limit(30);if(error){box.textContent='Could not load videos: '+error.message;return}box.innerHTML=(data||[]).map(v=>`<div class="card">${escapeHTML(v.content||'')}<video class="post-media" controls src="${escapeHTML(v.media_url)}"></video></div>`).join('')||'<div class="card muted">No videos yet.</div>'}
-Object.assign(window,{showSignup,showLogin,signup,login,logout,loadFeed,showPage,openComposer,closeComposer,closeProfile,publishPost,editProfile,saveProfile,searchPeople,loadFriends,toggleFollow,viewPersonProfile,closePersonProfile,toggleProfileLike,messagePerson,loadConversations,openChat,sendMessage,closeChat,loadMyProfileActivity});
-window.addEventListener('error',e=>{console.error(e.error||e.message);if($('authSection')&&!$('authSection').classList.contains('hidden'))showMessage('App error: '+(e.message||'Unknown JavaScript error'))});
-window.addEventListener('unhandledrejection',e=>{console.error(e.reason);if($('authSection')&&!$('authSection').classList.contains('hidden'))showMessage('App error: '+(e.reason?.message||String(e.reason)))});
-(async function init(){try{const client=readyClient();const {data,error}=await client.auth.getSession();if(error)throw error;if(data.session){currentUser=data.session.user;await startApp()}}catch(e){console.error('Startup error:',e);showMessage(e.message||'Could not start ORVEX SOCIAL. Refresh and try again.')}})();
+async function loadVideos(){const box=$('videoFeed');box.textContent='Loading videos...';const {data,error}=await client().from('posts').select('*').eq('media_type','video').order('created_at',{ascending:false}).limit(30);if(error){box.textContent=error.message;return}box.replaceChildren();if(!data?.length){box.textContent='No videos yet.';return}const ids=[...new Set(data.map(x=>x.user_id))],{data:ps}=await client().from('profiles').select('id,full_name,username').in('id',ids),map={};(ps||[]).forEach(p=>map[p.id]=p);data.forEach(v=>{const card=document.createElement('div');card.className='card';const title=document.createElement('b');title.textContent=nameOf(map[v.user_id]);const text=document.createElement('p');text.textContent=v.content||'';const video=document.createElement('video');video.className='post-media';video.controls=true;video.src=v.media_url;card.append(title,text,video);box.append(card)})}
+async function loadNotificationCount(){try{const {count,error}=await client().from('notifications').select('id',{count:'exact',head:true}).eq('recipient_id',currentUser.id).eq('is_read',false);if(error)throw error;$('notificationBadge').textContent=count?`(${count})`:''}catch(e){console.warn('Notification count unavailable:',e.message)}}
+async function loadNotifications(){const box=$('notificationList');box.textContent='Loading...';try{const {data,error}=await client().from('notifications').select('*').eq('recipient_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error)throw error;if(!data?.length){box.textContent='No notifications yet.';return}const ids=[...new Set(data.map(n=>n.actor_id))],{data:ps,error:pe}=await client().from('profiles').select('id,full_name,username').in('id',ids);if(pe)throw pe;const map={};(ps||[]).forEach(p=>map[p.id]=p);box.replaceChildren();data.forEach(n=>{const row=document.createElement('div');row.className='notification'+(n.is_read?'':' unread');const p=map[n.actor_id]||{};const text=document.createElement('p');text.textContent=nameOf(p)+' '+(n.type==='like'?'liked your post':n.type==='comment'?'commented on your post':'started following you')+' · '+new Date(n.created_at).toLocaleString();row.append(text);if(n.post_id){const b=document.createElement('button');b.className='secondary';b.textContent='View feed';b.onclick=()=>showPage('home');row.append(b)}box.append(row)})}catch(e){box.textContent='Could not load notifications: '+e.message}}
+async function markNotificationsRead(){const {error}=await client().from('notifications').update({is_read:true}).eq('recipient_id',currentUser.id).eq('is_read',false);if(error)alert(error.message);else{await loadNotifications();await loadNotificationCount()}}
+Object.assign(window,{showSignup,showLogin,signup,login,logout,refreshApp,loadFeed,showPage,openComposer,closeComposer,closeProfile,publishPost,editProfile,saveProfile,searchPeople,loadFriends,toggleFollow,viewPersonProfile,closePersonProfile,toggleProfileLike,messagePerson,loadConversations,openChat,sendMessage,closeChat,chooseStory,uploadStory,openStory,nextStory,showStoryViews,deleteCurrentStory,closeModal,markNotificationsRead});
+window.addEventListener('error',e=>console.error(e.error||e.message));window.addEventListener('unhandledrejection',e=>console.error(e.reason));
+(async function init(){try{const {data,error}=await client().auth.getSession();if(error)throw error;if(data.session){currentUser=data.session.user;await startApp()}}catch(e){console.error('Startup error:',e);msg(e.message||'Could not start ORVEX SOCIAL. Refresh and try again.')}})();
 </script>
 </body>
 </html>
