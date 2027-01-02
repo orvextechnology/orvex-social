@@ -618,8 +618,24 @@ function handleMediaTap(event,id){
  }
 }
 
+
+function showDoubleTapHeart(id){
+ const heart=document.getElementById('like-heart-'+id);
+ if(!heart)return;
+
+ heart.classList.remove('show');
+ void heart.offsetWidth;
+ heart.classList.add('show');
+
+ setTimeout(()=>{
+  heart.classList.remove('show');
+ },900);
+}
+
 async function doubleTapLike(id){
  try{
+  if(!currentUser)return;
+
   const {data:existing,error}=await client()
    .from('likes')
    .select('post_id')
@@ -633,15 +649,22 @@ async function doubleTapLike(id){
    const {error:insertError}=await client()
     .from('likes')
     .insert({post_id:id,user_id:currentUser.id});
+
    if(insertError)throw insertError;
   }
 
-  await loadFeed();
-  await loadVideos();
+  showDoubleTapHeart(id);
+
+  setTimeout(async()=>{
+   await loadFeed();
+   await loadVideos();
+  },900);
+
  }catch(e){
-  alert('Could not like post: '+e.message);
+  alert('Like failed: '+e.message);
  }
 }
+
 async function toggleLike(id,liked){
  try{
   if(!currentUser)throw new Error('Please log in first.');
