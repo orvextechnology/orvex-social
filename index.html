@@ -482,17 +482,36 @@ function makePostCard(post,pm,allLikes,allComments){
 
 async function toggleLike(id,liked){
  try{
-  if(liked){
-   const {error}=await client().from('likes').delete().eq('post_id',id).eq('user_id',currentUser.id);
+  if(!currentUser)throw new Error('Please log in first.');
+
+  const {data:existing,error:checkError}=await client()
+   .from('likes').select('post_id')
+   .eq('post_id',id)
+   .eq('user_id',currentUser.id)
+   .maybeSingle();
+
+  if(checkError)throw checkError;
+
+  if(existing){
+   const {error}=await client().from('likes').delete()
+    .eq('post_id',id)
+    .eq('user_id',currentUser.id);
    if(error)throw error;
   }else{
-   const {error}=await client().from('likes').insert({post_id:id,user_id:currentUser.id});
+   const {error}=await client().from('likes').insert({
+    post_id:id,
+    user_id:currentUser.id
+   });
    if(error)throw error;
   }
+
   await loadFeed();
   if(activeViewerPost?.id===id)await openPostViewer(id);
- }catch(e){alert(e.message);}
-}
+
+ }catch(e){
+  alert('Could not update like: '+e.message);
+ }
+ }
 
 async function addComment(id){
  const input=$('comment-'+id),content=input?.value.trim();
