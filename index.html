@@ -454,31 +454,79 @@ async function loadFeed(){
  }catch(e){$('feed').innerHTML=`<div class="card">Could not load posts: ${safe(e.message)}</div>`;}
 }
 
+
 function makePostCard(post,pm,allLikes,allComments){
- const p=pm[post.user_id]||{},likes=allLikes.filter(x=>x.post_id===post.id);
+ const p=pm[post.user_id]||{};
+ const likes=allLikes.filter(x=>x.post_id===post.id);
  const comments=allComments.filter(x=>x.post_id===post.id);
  const liked=likes.some(x=>x.user_id===currentUser.id);
  let media='';
+
  if(post.media_url){
-  media=post.media_type==='video'
-   ?`<video class="post-media" controls playsinline src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')"></video>`
-   :`<img class="post-media" src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')" onclick="openPostViewer('${post.id}')">`;
+  media=`<div class="post-media-wrap">
+   ${post.media_type==='video'
+    ?`<video class="post-media" controls playsinline src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')"></video>`
+    :`<img class="post-media" src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')">`
+   }
+   <div class="like-burst" id="like-heart-${post.id}">♥</div>
+  </div>`;
  }
+
  return `<article class="card">
- <div class="post-head"><div class="profile"><div class="avatar">${avatarHTML(p)}</div><div><button class="click-name" onclick="viewPersonProfile('${post.user_id}')">${safe(nameOf(p))}</button><br><small>@${safe(p.username||'member')}</small></div></div>
- ${post.user_id===currentUser.id?`<button class="danger" onclick="deletePost('${post.id}')">Delete</button>`:''}</div>
- ${post.content?`<div class="post-text">${safe(post.content)}</div>`:''}
- ${media}
- <div class="post-actions">
- <button class="${liked?'liked':''}" onclick="toggleLike('${post.id}',${liked})">${liked?'♥':'♡'} ${likes.length}</button>
- <button onclick="openPostViewer('${post.id}')">💬 ${comments.length}</button>
- <button onclick="sharePost('${post.id}')">↗ Share</button>
+ <div class="post-head">
+  <div class="profile">
+   <div class="avatar">${avatarHTML(p)}</div>
+   <div>
+    <button class="click-name" onclick="viewPersonProfile('${post.user_id}')">${safe(nameOf(p))}</button>
+    <br><small>@${safe(p.username||'member')}</small>
+   </div>
+  </div>
  </div>
- <div class="stats"><button onclick="showLikes('${post.id}')">${likes.length} likes</button> · ${comments.length} comments</div>
- <div>${comments.slice(-3).map(c=>`<div class="comment"><b>${safe(pm[c.user_id]?.username||'Member')}</b> ${safe(c.content||c.comment||'')}</div>`).join('')}</div>
- <div class="comment-form"><input id="comment-${post.id}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment('${post.id}')"><button class="primary" onclick="addComment('${post.id}')">Post</button></div>
+
+ ${post.content?`<div class="post-text">${safe(post.content)}</div>`:''}
+
+ ${media}
+
+ <div class="post-actions post-actions-three">
+  <button class="${liked?'liked':''}" onclick="toggleLike('${post.id}',${liked})">
+   ${liked?'♥':'♡'} <span>${likes.length}</span>
+  </button>
+
+  <button onclick="openPostViewer('${post.id}')">
+   ♧ <span>${comments.length}</span>
+  </button>
+
+  <details class="post-more">
+   <summary>⋯</summary>
+   <div class="post-more-menu">
+    <button onclick="sharePost('${post.id}')">↗ Share</button>
+    ${post.user_id===currentUser.id
+     ?`<button class="post-delete-option" onclick="deletePost('${post.id}')">Delete post</button>`
+     :''}
+   </div>
+  </details>
+ </div>
+
+ <div class="stats">
+  <button onclick="showLikes('${post.id}')">${likes.length} likes</button>
+  · ${comments.length} comments
+ </div>
+
+ <div>
+  ${comments.slice(-3).map(c=>`
+   <div class="comment">
+    <b>${safe(pm[c.user_id]?.username||'Member')}</b>
+    ${safe(c.content||c.comment||'')}
+   </div>`).join('')}
+ </div>
+
+ <div class="comment-form">
+  <input id="comment-${post.id}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment('${post.id}')">
+  <button class="primary" onclick="addComment('${post.id}')">Post</button>
+ </div>
  </article>`;
 }
+
 const mediaTapTimes = {};
 
 function handleMediaTap(event,id){
