@@ -461,8 +461,8 @@ function makePostCard(post,pm,allLikes,allComments){
  let media='';
  if(post.media_url){
   media=post.media_type==='video'
-   ?`<video class="post-media" controls playsinline src="${safe(post.media_url)}"></video>`
-   :`<img class="post-media" src="${safe(post.media_url)}" onclick="openPostViewer('${post.id}')">`;
+   ?`<video class="post-media" controls playsinline src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')"></video>`
+   :`<img class="post-media" src="${safe(post.media_url)}" onpointerup="handleMediaTap(event,'${post.id}')" onclick="openPostViewer('${post.id}')">`;
  }
  return `<article class="card">
  <div class="post-head"><div class="profile"><div class="avatar">${avatarHTML(p)}</div><div><button class="click-name" onclick="viewPersonProfile('${post.user_id}')">${safe(nameOf(p))}</button><br><small>@${safe(p.username||'member')}</small></div></div>
@@ -479,7 +479,45 @@ function makePostCard(post,pm,allLikes,allComments){
  <div class="comment-form"><input id="comment-${post.id}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment('${post.id}')"><button class="primary" onclick="addComment('${post.id}')">Post</button></div>
  </article>`;
 }
+const mediaTapTimes = {};
 
+function handleMediaTap(event,id){
+ const now=Date.now();
+ const last=mediaTapTimes[id]||0;
+
+ if(now-last<350){
+  event.preventDefault();
+  mediaTapTimes[id]=0;
+  doubleTapLike(id);
+ }else{
+  mediaTapTimes[id]=now;
+ }
+}
+
+async function doubleTapLike(id){
+ try{
+  const {data:existing,error}=await client()
+   .from('likes')
+   .select('post_id')
+   .eq('post_id',id)
+   .eq('user_id',currentUser.id)
+   .maybeSingle();
+
+  if(error)throw error;
+
+  if(!existing){
+   const {error:insertError}=await client()
+    .from('likes')
+    .insert({post_id:id,user_id:currentUser.id});
+   if(insertError)throw insertError;
+  }
+
+  await loadFeed();
+  await loadVideos();
+ }catch(e){
+  alert('Could not like post: '+e.message);
+ }
+}
 async function toggleLike(id,liked){
  try{
   if(!currentUser)throw new Error('Please log in first.');
@@ -911,27 +949,61 @@ async function loadVideos(){
  }catch(e){$('videoFeed').textContent=e.message;}
 }
 
+
 async function loadNotificationCount(){
  try{
-  const {count,error}=await client().from('notifications').select('id',{count:'exact',head:true}).eq('user_id',currentUser.id).eq('is_read',false);
+  const {count,error}=await client().from('notifications')
+   .select('id',{count:'exact',head:true})
+   .eq('recipient_id',currentUser.id)
+   .eq('is_read',false);
   if(error)throw error;
   $('notificationBadge').textContent=count?` (${count})`:'';
  }catch(e){}
 }
+
 async function loadNotifications(){
  try{
-  const {data,error}=await client().from('notifications').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(60);
+  const {data,error}=await client().from('notifications')
+   .select('*')
+   .eq('recipient_id',currentUser.id)
+   .order('created_at',{ascending:false}).limit(60);
   if(error)throw error;
-  $('notificationList').innerHTML=data?.length?data.map(n=>`<div class="notification ${n.is_read?'':'unread'}"><p>${safe(n.message||n.content||'You have a new notification.')}</p></div>`).join(''):'No notifications yet.';
+
+  const ids=[...new Set((data||[]).map(n=>n.actor_id).filter(Boolean))];
+  const {data:actors}=ids.length
+   ?await client().from('profiles').select('id,username,full_name').in('id',ids)
+   :{data:[]};
+
+  const people=Object.fromEntries((actors||[]).map(p=>[p.id,p]));
+
+  $('notificationList').innerHTML=data?.length?data.map(n=>{
+   const person=people[n.actor_id];
+   const name=person?.full_name||person?.username||'Someone';
+   const action=({
+    like:'liked your post',
+    comment:'commented on your post',
+    follow:'started following you',
+    mention:'mentioned you'
+   })[n.type]||'interacted with you';
+
+   return `<div class="notification ${n.is_read?'':'unread'}">
+    <p><b>${safe(name)}</b> ${action}.</p>
+   </div>`;
+  }).join(''):'No notifications yet.';
  }catch(e){$('notificationList').textContent=e.message;}
 }
+
 async function markNotificationsRead(){
  try{
-  const {error}=await client().from('notifications').update({is_read:true}).eq('user_id',currentUser.id);
+  const {error}=await client().from('notifications')
+   .update({is_read:true})
+   .eq('recipient_id',currentUser.id);
   if(error)throw error;
-  await loadNotifications();await loadNotificationCount();
+  await loadNotifications();
+  await loadNotificationCount();
  }catch(e){alert(e.message);}
 }
+
 
 Object.assign(window,{
  showSignup,showLogin,signup,login,logout,refreshApp,loadFeed,showPage,
